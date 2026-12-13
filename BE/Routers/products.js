@@ -1,7 +1,3 @@
-/**
- * מודול: נתיבי שרת לניהול מוצרים (Products Routes)
- * תפקיד: הוספה, עדכון, מחיקה, סימון כנמכר, שליפת מוצרים והעלאת קובצי תמונות
- */
 
 const express = require("express");
 const router = express.Router();
@@ -12,6 +8,11 @@ const fs = require("fs");
 const path = require("path");
 
 const db = dbSingleton.getConnection();
+
+/**
+ * מודול: נתיבי שרת לניהול מוצרים (Products Routes)
+ * תפקיד: הוספה, עדכון, מחיקה, סימון כנמכר, שליפת מוצרים והעלאת קובצי תמונות
+ */
 
 // --- הגדרות Multer להעלאת תמונות ---
 const storage = multer.diskStorage({
@@ -43,7 +44,7 @@ const upload = multer({
 // --- כללי אימות קלט למוצר ---
 const productValidation = [
   body("productName").trim().notEmpty().withMessage("שם המוצר הוא שדה חובה"),
-  body("price").isNumeric().withMessage("המחיר חייב להיות מספר תקין"),
+  body("price").isFloat({ min: 0, max: 10000 }).withMessage("המחיר חייב להיות בין 1 ל- ₪10,000 "),
   body("category").trim().notEmpty().withMessage("בחירת קטגוריה היא שדה חובה"),
   body("description").trim().notEmpty().withMessage("תיאור המוצר הוא שדה חובה"),
   body("userId").isInt().withMessage("מזהה משתמש לא תקין"),
@@ -102,6 +103,7 @@ router.get("/:id", (req, res) => {
   });
 });
 
+
 // הוספת מוצר חדש כולל העלאת תמונות ושמירתן
 router.post("/addProduct", upload.array("images", 10), productValidation, validate, (req, res) => {
   const { productName, price, category, description, userId, listingType, productstatus } = req.body;
@@ -134,6 +136,7 @@ router.post("/addProduct", upload.array("images", 10), productValidation, valida
   );
 });
 
+
 // עדכון סטטוס מוצר לנמכר
 router.put("/sold/:id", (req, res) => {
   const { id } = req.params;
@@ -151,49 +154,87 @@ router.put("/sold/:id", (req, res) => {
   });
 });
 
-// עדכון פרטי מוצר קיימים
-router.put("/:id", productValidation, validate, (req, res) => {
-  const { id } = req.params;
-  const { productName, price, category, description, listingType } = req.body;
 
-  const query =
-    "UPDATE products SET productName = ?, price = ?, category = ?, description = ?, listingType = ? WHERE productId = ?";
-  db.query(query, [productName, price, category, description, listingType, id], (err, results) => {
-    if (err) return res.status(500).json({ message: "עדכון המוצר נכשל" });
-    if (results.affectedRows === 0) return res.status(404).json({ message: "המוצר לא נמצא" });
-    res.json({ message: "המוצר עודכן בהצלחה" });
-  });
-});
+// // עדכון פרטי מוצר קיימים
+// router.put("/:id", productValidation, validate, (req, res) => {
+//   const { id } = req.params;
+//   const { productName, price, category, description, listingType } = req.body;
 
-// מחיקת מוצר, הסרת קובצי התמונות מהשרת ומחיקת דיווחים מקושרים
+//   const query =
+//     "UPDATE products SET productName = ?, price = ?, category = ?, description = ?, listingType = ? WHERE productId = ?";
+//   db.query(query, [productName, price, category, description, listingType, id], (err, results) => {
+//     if (err) return res.status(500).json({ message: "עדכון המוצר נכשל" });
+//     if (results.affectedRows === 0) return res.status(404).json({ message: "המוצר לא נמצא" });
+//     res.json({ message: "המוצר עודכן בהצלחה" });
+//   });
+// });
+
+
+// מחיקת מוצר, שליחת הודעה נעולה לבעל המוצר (במידה והמנהל מחק), והסרת קבצים ודיווחים
 router.delete("/:id", (req, res) => {
   const { id } = req.params;
+  const { adminMessage } = req.body || {};
+  const ADMIN_ID = 14;
 
-  db.query("SELECT images FROM products WHERE productId = ?", [id], (err, results) => {
-    if (err || results.length === 0) return res.status(404).json({ message: "המוצר לא נמצא" });
-    const images = JSON.parse(results[0].images || "[]");
+  db.query(
+    "SELECT images, userId, productName FROM products WHERE productId = ?",
+    [id],
+    (err, results) => {
+      if (err || results.length === 0) {
+        return res.status(404).json({ message: "המוצר לא נמצא" });
+      }
 
-    db.query("DELETE FROM reports WHERE productId = ?", [id], (reportErr) => {
-      if (reportErr) console.error("Error deleting related reports:", reportErr);
+      const images = JSON.parse(results[0].images || "[]");
+      const ownerId = results[0].userId;
+      const productName = results[0].productName;
 
-      db.query("DELETE FROM products WHERE productId = ?", [id], (deleteErr) => {
-        if (deleteErr) return res.status(500).json({ message: "מחיקת המוצר נכשלה" });
+      
+      const executeDeletion = () => {
+        db.query("DELETE FROM reports WHERE productId = ?", [id], (reportErr) => {
+          if (reportErr) console.error("Error deleting related reports:", reportErr);
 
-        images.forEach((imagePath) => {
-          const fullPath = path.join(__dirname, "..", imagePath);
-          if (fs.existsSync(fullPath)) {
-            try {
-              fs.unlinkSync(fullPath);
-            } catch (e) {
-              console.error("Error deleting file:", e);
-            }
-          }
+          db.query("DELETE FROM favorites WHERE productId = ?", [id], () => {
+            db.query("DELETE FROM products WHERE productId = ?", [id], (deleteErr) => {
+              if (deleteErr) {
+                return res.status(500).json({ message: "מחיקת המוצר נכשלה" });
+              }
+
+              images.forEach((imagePath) => {
+                const fullPath = path.join(__dirname, "..", imagePath);
+                if (fs.existsSync(fullPath)) {
+                  try {
+                    fs.unlinkSync(fullPath);
+                  } catch (e) {
+                    console.error("Error deleting file:", e);
+                  }
+                }
+              });
+
+              res.json({ message: "המוצר נמחק בהצלחה והודעה נשלחה לבעל המוצר" });
+            });
+          });
         });
+      };
 
-        res.json({ message: "המוצר, התמונות והדיווחים הקשורים נמחקו בהצלחה" });
-      });
-    });
-  });
+      if (adminMessage !== undefined && ownerId) {
+        const closingMessage = `המוצר "${productName}" הוסר מהמערכת על ידי המנהל. סיבה: ${
+          adminMessage.trim() || "ללא פירוט"
+        }. הפנייה נסגרה.`;
+
+        db.query(
+          `INSERT INTO messages (senderId, receiverId, productId, messageText, messageType)
+           VALUES (?, ?, ?, ?, 'closed')`,
+          [ADMIN_ID, ownerId, id, closingMessage],
+          (msgErr) => {
+            if (msgErr) console.error("Error sending admin delete message:", msgErr);
+            executeDeletion();
+          }
+        );
+      } else {
+        executeDeletion();
+      }
+    }
+  );
 });
 
 module.exports = router;

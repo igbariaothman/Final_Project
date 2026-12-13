@@ -2,9 +2,9 @@
 
 .adminContainer {
   width: 100%;
-  max-width: 120rem;
-  margin: 3rem auto;
-  padding: 0 2rem 8rem;
+  max-width: 1450px;
+  margin: 4rem auto;
+  padding: 0 3% 8rem;
   direction: rtl;
   font-family: "Assistant", sans-serif;
   color: #ffffff;
@@ -12,50 +12,93 @@
 }
 
 .adminTitle {
-  font-size: 2.8rem;
+  font-size: clamp(2.8rem, 4.5vw, 4rem);
   font-weight: 900;
-  margin: 0 0 2.5rem 0;
+  margin: 0 0 3rem 0;
   background: linear-gradient(135deg, #ffffff 30%, #00f2fe 70%, #a855f7 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.sectionSubtitle {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin: 0 0 2rem 0;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.state {
+  width: 100%;
+  margin: 0 0 3.5rem 0;
+}
+
+.state > * {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  max-width: 100% !important;
+}
+
+.sectionDivider {
+  border: none;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 242, 254, 0.45) 30%,
+    rgba(168, 85, 247, 0.45) 70%,
+    transparent 100%
+  );
+  margin: 4rem 0;
+}
+
+/* ================= FILTER BAR ================= */
 .filterBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 3rem;
+  gap: 1.8rem;
+  margin-bottom: 2.8rem;
   background: rgba(13, 19, 34, 0.85);
-  padding: 1.6rem 2.4rem;
-  border-radius: 1.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.4);
+  padding: 1.8rem 2.4rem;
+  border-radius: 1.8rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  flex-wrap: wrap;
 }
 
 .searchForm {
   display: flex;
-  gap: 1rem;
+  gap: 1.2rem;
   align-items: center;
   flex: 1;
-  max-width: 45rem;
+  min-width: 28rem;
+  max-width: 50rem;
 }
 
 .searchInput {
   flex: 1;
-  height: 4.8rem;
+  height: 5rem;
   padding: 0 1.8rem;
   border-radius: 1.2rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   background: #1a233a;
   color: #ffffff;
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-size: 1.65rem;
+  font-weight: 700;
   outline: none;
   box-sizing: border-box;
   font-family: "Assistant", sans-serif;
   transition: border-color 0.2s;
+}
+
+.searchInput::placeholder {
+  color: #94a3b8;
+  font-weight: 600;
 }
 
 .searchInput:focus {
@@ -64,54 +107,50 @@
 
 .searchBtn {
   flex-shrink: 0;
-  width: auto !important;
-  max-width: fit-content !important;
-  height: 4.8rem !important;
-  padding: 0 2.2rem !important;
+  height: 5rem !important;
+  padding: 0 2.4rem !important;
   border-radius: 1.2rem;
   background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%) !important;
   color: #060911 !important;
   border: none;
-  font-weight: 800;
-  font-size: 1.25rem;
+  font-weight: 900;
+  font-size: 1.65rem;
   cursor: pointer;
   white-space: nowrap;
   font-family: "Assistant", sans-serif;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0.4rem 1.2rem rgba(0, 242, 254, 0.25);
-  margin-top: 0px;
+  box-shadow: 0 4px 14px rgba(0, 242, 254, 0.3);
+  margin: 0;
 }
 
 .searchBtn:hover {
   opacity: 0.95;
   transform: translateY(-2px);
-  box-shadow: 0 0.6rem 1.8rem rgba(0, 242, 254, 0.4);
 }
 
 .filterSelect {
-  height: 4.8rem;
-  padding: 0 2rem 0 4.5rem;
+  height: 5rem;
+  min-width: 25rem;
+  padding: 0 1.8rem 0 4.4rem;
   border-radius: 1.2rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   background-color: #1a233a;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300f2fe' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2300f2fe' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 1.5rem center;
-  background-size: 1.6rem;
+  background-size: 1.8rem;
   color: #ffffff;
-  font-size: 1.25rem;
+  font-size: 1.65rem;
   font-weight: 700;
   cursor: pointer;
   outline: none;
   font-family: "Assistant", sans-serif;
   appearance: none;
   -webkit-appearance: none;
-  -moz-appearance: none;
   box-sizing: border-box;
-  transition: border-color 0.2s;
 }
 
 .filterSelect:focus {
@@ -121,313 +160,341 @@
 .filterSelect option {
   background: #0d1322;
   color: #ffffff;
-  padding: 1rem;
+  font-size: 1.6rem;
 }
 
+/* ================= REPORTS LIST & CARDS ================= */
 .reportsList {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.2rem;
 }
 
 .emptyState {
-  background: rgba(13, 19, 34, 0.6);
-  border-radius: 1.6rem;
-  padding: 6rem 2rem;
+  background: rgba(13, 19, 34, 0.65);
+  border-radius: 1.8rem;
+  padding: 5.5rem 2rem;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
 }
 
 .emptyStateText {
   color: #cbd5e1;
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 800;
+  margin: 0;
 }
 
 .reportCard {
   display: flex;
   flex-direction: column;
-  gap: 1.8rem;
+  gap: 1.6rem;
   background: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 1.6rem;
-  padding: 2.2rem 3rem;
-  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.8rem;
+  padding: 2.4rem 2.8rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   transition: transform 0.2s, border-color 0.2s;
 }
 
 .reportCard:hover {
-  transform: translateY(-3px);
-  border-color: rgba(0, 242, 254, 0.4);
+  transform: translateY(-2px);
+  border-color: rgba(0, 242, 254, 0.45);
 }
 
 .cardTopHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding-bottom: 1.2rem;
-  gap: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1.4rem;
+  gap: 1.8rem;
   flex-wrap: wrap;
 }
 
 .badgeReportType {
-  display: inline-block;
-  padding: 0.4rem 1.2rem;
-  border-radius: 9.9rem;
-  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.4rem;
+  border-radius: 99px;
+  font-size: 1.45rem;
   font-weight: 800;
   background: rgba(244, 168, 54, 0.2);
   color: #f4a836;
-  border: 1px solid rgba(244, 168, 54, 0.4);
+  border: 1px solid rgba(244, 168, 54, 0.45);
 }
 
 .reporterName,
 .sellerNameBadge {
-  font-size: 1.35rem;
-  color: #cbd5e1;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #e2e8f0;
 }
 
 .reportIdLabel {
-  font-size: 1.1rem;
+  font-size: 1.5rem;
   color: #94a3b8;
   font-weight: 700;
+  margin-right: auto;
 }
 
 .cardProductInfo {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1.6rem;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 1.2rem 1.8rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1.4rem 1.8rem;
   border-radius: 1.2rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s;
+  flex-wrap: wrap;
+}
+
+.cardProductInfo:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .productTitleRow {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 1.4rem;
+  flex-wrap: wrap;
 }
 
 .badgeProductId {
   background: rgba(0, 242, 254, 0.15);
   color: #00f2fe;
-  border: 1px solid rgba(0, 242, 254, 0.3);
-  padding: 0.3rem 1rem;
-  border-radius: 0.6rem;
-  font-size: 1.1rem;
+  border: 1px solid rgba(0, 242, 254, 0.35);
+  padding: 0.4rem 1.2rem;
+  border-radius: 0.8rem;
+  font-size: 1.45rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .productName {
-  font-size: 1.6rem;
+  font-size: 1.9rem;
   font-weight: 800;
   margin: 0;
   color: #ffffff;
 }
 
 .productPrice {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 1.85rem;
+  font-weight: 900;
   color: #00ffaa;
+  white-space: nowrap;
 }
 
 .cardMessageBox {
   background: #0b101d;
-  padding: 1.5rem 2rem;
+  padding: 1.6rem 2rem;
   border-radius: 1.2rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .messageLabel {
-  font-size: 1.1rem;
+  font-size: 1.45rem;
   color: #94a3b8;
-  font-weight: 700;
+  font-weight: 800;
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.6rem;
 }
 
 .messageText {
-  font-size: 1.35rem;
+  font-size: 1.7rem;
   font-weight: 600;
   color: #ffffff;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.55;
   word-break: break-word;
 }
 
 .cardReplyBox {
-  background: rgba(168, 85, 247, 0.08);
-  padding: 1.5rem 2rem;
+  background: rgba(168, 85, 247, 0.1);
+  padding: 1.6rem 2rem;
   border-radius: 1.2rem;
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(168, 85, 247, 0.35);
 }
 
 .replyLabel {
-  font-size: 1.1rem;
+  font-size: 1.45rem;
   color: #c084fc;
   font-weight: 800;
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.6rem;
 }
 
 .replyText {
-  font-size: 1.35rem;
+  font-size: 1.7rem;
   font-weight: 600;
   color: #ffffff;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.55;
   word-break: break-word;
 }
 
+/* ================= ACTION BUTTONS ================= */
 .cardActions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 1.2rem;
+  gap: 1.4rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btnContactSeller,
+.btnDeleteProduct,
+.btnDeleteReport {
+  width: auto !important;
+  min-width: 15.5rem;
+  height: 4.4rem !important;
+  padding: 0 2rem !important;
+  border-radius: 1rem;
+  font-weight: 800;
+  font-size: 1.55rem;
+  cursor: pointer;
+  font-family: "Assistant", sans-serif;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 .btnContactSeller {
-  height: 4.2rem !important;
-  padding: 0 1.8rem !important;
-  border-radius: 0.8rem;
   background: rgba(168, 85, 247, 0.2) !important;
-  border: 1px solid rgba(168, 85, 247, 0.6) !important;
+  border: 1.5px solid rgba(168, 85, 247, 0.6) !important;
   color: #c084fc !important;
-  font-weight: 800;
-  font-size: 1.2rem;
-  cursor: pointer;
-  font-family: "Assistant", sans-serif;
-  transition: 0.3s;
 }
 
 .btnContactSeller:hover {
-  background: rgba(168, 85, 247, 0.4) !important;
+  background: rgba(168, 85, 247, 0.35) !important;
   transform: translateY(-2px);
 }
 
 .btnDeleteProduct {
-  height: 4.2rem !important;
-  padding: 0 1.8rem !important;
-  border-radius: 0.8rem;
   background: rgba(255, 75, 43, 0.2) !important;
-  border: 1px solid rgba(255, 75, 43, 0.6) !important;
+  border: 1.5px solid rgba(255, 75, 43, 0.6) !important;
   color: #ff6b52 !important;
-  font-weight: 800;
-  font-size: 1.2rem;
-  cursor: pointer;
-  font-family: "Assistant", sans-serif;
-  transition: 0.3s;
 }
 
 .btnDeleteProduct:hover {
-  background: rgba(255, 75, 43, 0.4) !important;
+  background: rgba(255, 75, 43, 0.35) !important;
   transform: translateY(-2px);
 }
 
 .btnDeleteReport {
-  height: 4.2rem !important;
-  padding: 0 1.8rem !important;
-  border-radius: 0.8rem;
   background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #cbd5e1 !important;
-  font-weight: 800;
-  font-size: 1.2rem;
-  cursor: pointer;
-  font-family: "Assistant", sans-serif;
-  transition: 0.3s;
+  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  color: #e2e8f0 !important;
 }
 
 .btnDeleteReport:hover {
-  background: rgba(255, 255, 255, 0.15) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
   transform: translateY(-2px);
 }
 
+/* ================= MODAL ================= */
 .modalOverlay {
   position: fixed;
   inset: 0;
   background: rgba(6, 9, 17, 0.85);
-  backdrop-filter: blur(0.8rem);
+  backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 2rem;
   z-index: 9999;
 }
 
 .modalBox {
-  width: 90%;
-  max-width: 50rem;
+  width: 100%;
+  max-width: 52rem;
   background: #131c2e;
-  border-radius: 1.8rem;
+  border-radius: 2rem;
   padding: 3rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85);
+  box-sizing: border-box;
+  direction: rtl;
 }
 
 .modalTitle {
-  font-size: 1.8rem;
-  margin-top: 0;
+  font-size: 2.3rem;
+  font-weight: 900;
+  margin: 0 0 1.6rem 0;
   color: #ffffff;
 }
 
 .modalTextarea {
   width: 100%;
-  height: 13rem;
-  margin-top: 1.5rem;
+  height: 14rem;
   background: #0b101d;
-  color: white;
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 1.5rem;
-  font-size: 1.4rem;
+  color: #ffffff;
+  border-radius: 1.2rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  padding: 1.6rem;
+  font-size: 1.65rem;
+  font-weight: 600;
   font-family: "Assistant", sans-serif;
   outline: none;
   box-sizing: border-box;
   resize: vertical;
 }
 
+.modalTextarea:focus {
+  border-color: #00f2fe;
+}
+
 .modalActions {
   display: flex;
   justify-content: flex-end;
-  gap: 1.5rem;
+  gap: 1.4rem;
   margin-top: 2rem;
 }
 
-.btnModalCancel {
-  padding: 1rem 2.5rem !important;
-  width: auto !important;
-  border-radius: 0.8rem;
-  background: rgba(255, 255, 255, 0.1) !important;
-  color: #ffffff !important;
+.btnModalCancel,
+.btnModalConfirm {
+  height: 4.6rem !important;
+  padding: 0 2.4rem !important;
+  border-radius: 1.1rem;
   border: none;
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   cursor: pointer;
   font-family: "Assistant", sans-serif;
+  transition: transform 0.2s ease;
+}
+
+.btnModalCancel {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
 }
 
 .btnModalConfirm {
-  padding: 1rem 2.5rem !important;
-  width: auto !important;
-  border-radius: 0.8rem;
   background: #ff4b2b !important;
   color: #ffffff !important;
-  border: none;
-  font-weight: 800;
-  font-size: 1.2rem;
-  cursor: pointer;
-  font-family: "Assistant", sans-serif;
 }
 
-.state {
-  margin-top: 60px;
-  padding-top :60px
+.btnModalCancel:hover,
+.btnModalConfirm:hover {
+  transform: translateY(-2px);
 }
 
+/* ================= RESPONSIVE ================= */
 @media (max-width: 768px) {
+  .adminContainer {
+    padding: 0 1.6rem 6rem;
+    margin: 2.5rem auto;
+  }
+
+  .adminTitle {
+    font-size: 2.8rem;
+  }
+
   .filterBar {
     flex-direction: column;
     align-items: stretch;
@@ -435,15 +502,29 @@
 
   .searchForm {
     max-width: 100%;
+    min-width: 0;
   }
 
-  .cardTopHeader {
-    flex-direction: column;
-    align-items: flex-start;
+  .filterSelect {
+    width: 100%;
+  }
+
+  .reportIdLabel {
+    margin-right: 0;
+  }
+
+  .reportCard {
+    padding: 2rem 1.8rem;
   }
 
   .cardActions {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .btnContactSeller,
+  .btnDeleteProduct,
+  .btnDeleteReport {
+    width: 100% !important;
   }
 }

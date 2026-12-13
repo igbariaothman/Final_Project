@@ -49,10 +49,13 @@ router.delete("/remove/:productId", (req, res) => {
 // בדיקה האם מוצר מסוים כבר נמצא במועדפים של המשתמש
 router.get("/check", (req, res) => {
   const { userId, productId } = req.query;
-  const query = "SELECT id FROM favorites WHERE userId = ? AND productId = ? LIMIT 1";
+  const query = "SELECT 1 FROM favorites WHERE userId = ? AND productId = ? LIMIT 1";
 
   db.query(query, [userId, productId], (err, results) => {
-    if (err) return res.status(500).json(err);
+    if (err) {
+      console.error("Check favorite error:", err);
+      return res.status(500).json({ isFavorite: false, error: err.message });
+    }
     res.json({ isFavorite: results.length > 0 });
   });
 });

@@ -1,5 +1,5 @@
 
-
+//Imports
 const express = require("express");
 const router = express.Router();
 const dbSingleton = require("../db/dbSingleton");
@@ -25,6 +25,7 @@ const storage = multer.diskStorage({
     cb(null, "profile-" + uniqueSuffix + path.extname(file.originalname));
   },
 });
+
 
 const upload = multer({
   storage: storage,
@@ -77,6 +78,8 @@ const validate = (req, res, next) => {
   }
   next();
 };
+
+
 
 // --- נתיבי שרת (Routes) ---
 

@@ -83,7 +83,11 @@ function Favorites() {
               <div className={classes.details}>
                 <h2 className={classes.name}>{p.productName}</h2>
                 <div className={classes.priceRow}>
-                  <span className={classes.price}>₪{Number(p.price).toLocaleString()}</span>
+                  {p.listingType === "donation" || Number(p.price) === 0 ? (
+                    <span className={classes.freeText}>חינם</span>
+                  ) : (
+                    <span className={classes.price}>₪{Number(p.price).toLocaleString()}</span>
+                  )}
                 </div>
                 <p className={classes.description}>{p.description}</p>
                 <div className={classes.footer}><span className={classes.viewMore}>צפה בפרטים</span></div>

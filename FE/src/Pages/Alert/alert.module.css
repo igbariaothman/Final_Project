@@ -1,97 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&display=swap");
+
 .alertContainer {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-
+  bottom: 2.8rem;
+  right: 2.8rem;
   display: flex;
   flex-direction: column;
-  gap: 15px;
-
-  z-index: 9999;
+  gap: 1.4rem;
+  z-index: 10000;
+  direction: rtl;
+  font-family: "Assistant", sans-serif;
+  pointer-events: none;
 }
 
 .alert {
-  min-width: 280px;
-  max-width: 400px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  color: white;
-  font-size: 16px;
-  font-weight: 600;
+  pointer-events: auto;
+  min-width: 30rem;
+  max-width: 44rem;
+  padding: 1.6rem 2rem 2rem;
+  border-radius: 1.6rem;
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.45;
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  animation: slideIn 0.4s ease forwards;
+  gap: 1.4rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+  animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-sizing: border-box;
 }
+
+.messageText {
+  flex: 1;
+  word-break: break-word;
+}
+
+/* ================= ALERT TYPES ================= */
 .success {
-  background: rgba(34, 197, 94, 0.9);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(5, 150, 105, 0.95));
+  border: 1.5px solid rgba(0, 255, 170, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 255, 170, 0.25);
 }
 
 .error {
-  background: rgba(239, 68, 68, 0.9);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.92), rgba(185, 28, 28, 0.95));
+  border: 1.5px solid rgba(255, 107, 82, 0.6);
+  box-shadow: 0 12px 30px rgba(255, 75, 43, 0.3);
 }
 
 .info {
-  background: rgba(59, 130, 246, 0.9);
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.94), rgba(29, 78, 216, 0.95));
+  border: 1.5px solid rgba(0, 242, 254, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 242, 254, 0.25);
 }
 
 .warning {
-  background: rgba(245, 158, 11, 0.9);
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.94), rgba(180, 83, 9, 0.95));
+  border: 1.5px solid rgba(244, 168, 54, 0.6);
+  box-shadow: 0 12px 30px rgba(244, 168, 54, 0.25);
 }
 
 .hide {
-  animation: slideOut 0.4s ease forwards;
+  animation: slideOut 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ================= CLOSE BUTTON ================= */
 .closeBtn {
-  width: 28px;
-  height: 28px;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  margin-left: 12px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  font-size: 16px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 1.4rem;
   line-height: 1;
-  font-weight: bold;
+  font-weight: 900;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .closeBtn:hover {
-  background: rgba(255, 255, 255, 0.3);
-
+  background: rgba(255, 255, 255, 0.32);
   transform: scale(1.1);
 }
 
+/* ================= PROGRESS BAR ================= */
 .progress {
   position: absolute;
-
   bottom: 0;
-  left: 0;
-
-  height: 4px;
-
+  right: 0;
+  height: 0.4rem;
   width: 100%;
-
-  background: rgb(255, 255, 255);
-
+  background: rgba(255, 255, 255, 0.85);
   animation: progress 5s linear forwards;
 }
-
 
 @keyframes progress {
   from {
     width: 100%;
   }
-
   to {
     width: 0%;
   }
@@ -100,9 +118,8 @@
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateX(50px);
+    transform: translateX(4rem);
   }
-
   to {
     opacity: 1;
     transform: translateX(0);
@@ -114,9 +131,26 @@
     opacity: 1;
     transform: translateX(0);
   }
-
   to {
     opacity: 0;
-    transform: translateX(50px);
+    transform: translateX(4rem);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .alertContainer {
+    bottom: 1.8rem;
+    right: 1.6rem;
+    left: 1.6rem;
+    align-items: stretch;
+  }
+
+  .alert {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    padding: 1.4rem 1.6rem 1.8rem;
+    font-size: 1.5rem;
   }
 }

@@ -67,6 +67,7 @@ router.post("/", (req, res) => {
             });
           }
 
+
           let messageToOwner = "";
 
           // ניסוח הודעת התראה לבעל המוצר בהתאם לסוג הדיווח
@@ -100,6 +101,11 @@ router.post("/", (req, res) => {
   });
 });
 
+
+
+
+
+// ADMIN // 
 // שליפת כלל הדיווחים עבור ממשק הניהול
 router.get("/", (req, res) => {
   const sql = `
@@ -202,6 +208,8 @@ router.delete("/:id", (req, res) => {
   );
 });
 
+
+//Delete report with product, from admin page, and send admin message to seller
 // מחיקת מוצר מפר, סגירת תלונה ושליחת הודעת נימוק למוכר
 router.delete("/with-product/:id", (req, res) => {
   const reportId = req.params.id;
@@ -249,7 +257,7 @@ router.delete("/with-product/:id", (req, res) => {
                   `הפנייה בנושא המוצר "${productName}" נסגרה. המוצר הוסר מהמערכת.`,
                 ],
                 () => {
-                  // 3. מחיקת הדיווחים הקשורים
+                  // 3. מחיקת הדיווחים הקשורים למוצר זה
                   db.query(
                     "DELETE FROM reports WHERE productId = ?",
                     [productId],

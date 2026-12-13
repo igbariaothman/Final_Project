@@ -7,13 +7,14 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   width: 100%;
-  padding: 12px 0;
+  padding: 1.4rem 0;
   direction: rtl;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 1000;
   font-family: 'Assistant', sans-serif;
   box-sizing: border-box;
-  background: rgba(13, 19, 34, 0.92);
+  background: rgba(13, 19, 34, 0.94);
   backdrop-filter: blur(25px) saturate(200%);
   -webkit-backdrop-filter: blur(25px) saturate(200%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -21,25 +22,26 @@
 }
 
 .container {
-  max-width: 1650px;
+  max-width: 1700px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 4%;
+  gap: 2rem;
+  padding: 0.6rem 3.5%;
   width: 100%;
   box-sizing: border-box;
-  position: relative;
-  transition: all 0.4s var(--ease);
+  transition: all 0.3s var(--ease);
 }
 
+/* ================= LOGO ================= */
 .logoContainer {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 1.2rem;
   cursor: pointer;
+  flex-shrink: 0;
   transition: transform 0.3s var(--ease);
-  z-index: 10;
 }
 
 .logoContainer:hover {
@@ -47,16 +49,18 @@
 }
 
 .logoImage {
-  height: clamp(48px, 6vw, 62px);
+  height: 5.4rem;
   width: auto;
+  border-radius: 1rem;
   object-fit: contain;
   filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.4));
 }
 
 .wepName {
-  font-size: clamp(1.7rem, 2.3vw, 2.4rem);
+  font-size: clamp(1.9rem, 2vw, 2.5rem);
   font-weight: 900;
   margin: 0;
+  white-space: nowrap;
   letter-spacing: -0.5px;
   background: linear-gradient(135deg, #ffffff 30%, #00f2fe 70%, #a855f7 100%);
   -webkit-background-clip: text;
@@ -64,34 +68,32 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* ================= NAVIGATION ================= */
 .nav {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: auto;
-  z-index: 5;
+  min-width: 0;
 }
 
 .ul {
   display: flex;
   list-style: none;
-  gap: clamp(18px, 2.8vw, 40px);
+  gap: clamp(1rem, 2vw, 3.2rem);
   margin: 0;
   padding: 0;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-/* עיצוב קישורי ניווט ואפקט Aura Glow יוקרתי */
 .li {
-  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+  font-size: clamp(1.45rem, 1.35vw, 1.7rem);
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
   cursor: pointer;
-  padding: 6px 14px;
+  padding: 0.7rem 1.4rem;
   border-radius: 99px;
   display: flex;
   align-items: center;
@@ -107,7 +109,12 @@
   position: absolute;
   inset: -2px;
   border-radius: 99px;
-  background: radial-gradient(circle at center, rgba(0, 242, 254, 0.35) 0%, rgba(168, 85, 247, 0.15) 60%, transparent 80%);
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 242, 254, 0.35) 0%,
+    rgba(168, 85, 247, 0.15) 60%,
+    transparent 80%
+  );
   opacity: 0;
   transform: scale(0.7);
   transition: all 0.35s var(--ease);
@@ -130,25 +137,24 @@
   transform: translateY(0);
 }
 
-/* התראה זוהרת על כפתור ההודעות */
+/* ================= INBOX NOTIFICATION ================= */
 .glowingInboxNav {
   color: #00f2fe !important;
   text-shadow: 0 0 16px rgba(0, 242, 254, 0.9), 0 0 28px rgba(168, 85, 247, 0.8) !important;
 }
 
-/* בועת מספר התראות חדשה וחדה במיוחד */
 .unreadBadge {
   position: relative;
   background: linear-gradient(135deg, #ff0844 0%, #ff4e50 100%);
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   font-weight: 900;
   line-height: 1;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  padding: 0 0.6rem;
   border-radius: 99px;
-  margin-right: 8px;
+  margin-right: 0.8rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -188,11 +194,12 @@
   }
 }
 
+/* ================= USER ACTIONS ================= */
 .userActions {
   display: flex;
   align-items: center;
-  gap: 18px;
-  z-index: 10;
+  gap: 1.6rem;
+  flex-shrink: 0;
 }
 
 .profileWrapper {
@@ -206,18 +213,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 4.8rem;
+  height: 4.8rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
   transition: all 0.3s var(--ease);
 }
 
 .profileIcon {
-  width: 24px;
-  height: 24px;
-  color: rgba(255, 255, 255, 0.85);
+  width: 2.4rem;
+  height: 2.4rem;
+  color: rgba(255, 255, 255, 0.9);
   transition: color 0.3s ease;
 }
 
@@ -235,14 +242,15 @@
 .loginBtn,
 .logoutBtn {
   background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-  padding: 10px 24px;
-  border-radius: 14px;
+  padding: 1.1rem 2.4rem;
+  border-radius: 1.4rem;
   border: none;
   color: #060911;
   font-weight: 900;
-  font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+  font-size: 1.5rem;
   font-family: 'Assistant', sans-serif;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.3s var(--ease);
   box-shadow: 0 8px 20px rgba(0, 242, 254, 0.3);
   margin: 0;
@@ -254,71 +262,56 @@
   box-shadow: 0 12px 25px rgba(0, 242, 254, 0.45);
 }
 
-@media (max-width: 1150px) {
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1100px) {
   .container {
     flex-wrap: wrap;
-    justify-content: space-between;
+    row-gap: 1.2rem;
   }
 
   .nav {
-    position: static;
-    transform: none;
     order: 3;
-    width: 100%;
-    margin-top: 8px;
+    flex-basis: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1rem;
   }
 
   .ul {
-    justify-content: center;
-    width: 100%;
-    gap: 12px;
+    gap: 1.4rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 650px) {
   .header {
-    padding: 8px 0;
-  }
-
-  .container {
-    padding: 8px 4%;
+    padding: 1rem 0;
   }
 
   .logoImage {
-    height: 42px;
+    height: 4.2rem;
   }
 
   .wepName {
-    font-size: 1.5rem;
-  }
-
-  .ul {
-    gap: 8px;
-    flex-wrap: wrap;
+    font-size: 1.7rem;
   }
 
   .li {
-    font-size: 1.15rem;
-    padding: 6px 10px;
-  }
-
-  .userActions {
-    gap: 12px;
+    font-size: 1.35rem;
+    padding: 0.6rem 1rem;
   }
 
   .loginBtn,
   .logoutBtn {
-    padding: 8px 20px;
-    font-size: 1.05rem;
+    padding: 0.9rem 1.8rem;
+    font-size: 1.35rem;
   }
 
   .profileLogoWrapper {
-    width: 42px;
-    height: 42px;
+    width: 4.2rem;
+    height: 4.2rem;
   }
 
   .profileIcon {
-    width: 20px;
-    height: 20px;
+    width: 2rem;
+    height: 2rem;
   }
 }

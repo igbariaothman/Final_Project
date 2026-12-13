@@ -1,7 +1,4 @@
-/**
- * מודול: נתיבי שרת לניהול הודעות ושיחות (Messages Routes)
- * תפקיד: שליפת היסטוריית שיחות, ניהול תיבת דואר נכנס (Inbox) ועדכון סטטוס קריאת הודעות
- */
+
 
 const express = require("express");
 const router = express.Router();
@@ -19,6 +16,10 @@ const validate = (req, res, next) => {
   next();
 };
 
+/**
+ * מודול: נתיבי שרת לניהול הודעות ושיחות (Messages Routes)
+ * תפקיד: שליפת היסטוריית שיחות, ניהול תיבת דואר נכנס (Inbox) ועדכון סטטוס קריאת הודעות
+ */
 // הגדרת בדיקות תקינות לפרמטרי היסטוריית צ'אט
 const chatParamsValidation = [
   param("productId").isInt().withMessage("מזהה מוצר לא תקין"),

@@ -2,12 +2,13 @@
 
 .container {
   width: 100%;
-  max-width: 600px;
-  margin: 60px auto;
-  padding: 50px 40px;
-  background: rgba(13, 19, 34, 0.8);
+  max-width: 68rem;
+  margin: 6rem auto;
+  padding: 5.5rem 4.5rem;
+  background: rgba(13, 19, 34, 0.82);
   backdrop-filter: blur(25px);
-  border-radius: 28px;
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 2.8rem;
   border: 1.5px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.8);
   direction: rtl;
@@ -18,116 +19,147 @@
 }
 
 .title {
-  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-size: clamp(2.8rem, 4.5vw, 3.8rem);
   font-weight: 900;
   text-align: center;
-  margin: 0 0 40px 0;
+  margin: 0 0 4rem 0;
   background: linear-gradient(135deg, #ffffff 30%, #00f2fe 70%, #a855f7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
 }
 
 .inputGroup {
-  margin-bottom: 30px;
+  margin-bottom: 3rem;
   display: flex;
   flex-direction: column;
 }
 
-label {
+.container label {
   display: block;
-  margin: 0 4px 15px 0;
+  margin: 1rem 0.4rem 1.4rem 0;
   font-weight: 800;
-  color: #ffffff;
-  font-size: 1.50rem;
-  margin-top: 15px;
+  color: #f1f5f9;
+  font-size: 1.75rem;
 }
 
-select,
-textarea {
-  font-size: 1.25rem;
+.container select,
+.container textarea {
+  font-size: 1.65rem;
   font-weight: 700;
   width: 100%;
-  padding: 18px 22px;
-  border-radius: 16px;
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  padding: 1.8rem 2.2rem;
+  border-radius: 1.6rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   outline: none;
-  background: rgba(20, 29, 47, 0.7);
+  background: rgba(20, 29, 47, 0.78);
   color: #ffffff;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  font-family: inherit;
+  font-family: "Assistant", sans-serif;
   box-sizing: border-box;
 }
 
-select {
+.container select {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f2fe'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: left 20px center;
-  background-size: 22px;
-  padding-left: 50px;
+  background-position: left 2rem center;
+  background-size: 2.4rem;
+  padding-left: 5rem;
 }
 
-textarea {
-  height: 180px;
-  resize: none;
-  line-height: 1.6;
+.container textarea {
+  height: 19rem;
+  resize: vertical;
+  line-height: 1.65;
 }
 
-select:focus,
-textarea:focus {
+.container textarea::placeholder {
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 1.55rem;
+}
+
+.container select:focus,
+.container textarea:focus {
   background: rgba(25, 36, 58, 0.95);
   border-color: #00f2fe;
   box-shadow: 0 0 0 4px rgba(0, 242, 254, 0.2);
 }
 
-button {
+.container button {
   width: 100%;
-  padding: 20px;
+  padding: 1.9rem;
   border: none;
-  border-radius: 18px;
+  border-radius: 1.8rem;
   background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
   color: #060911;
-  font-size: 1.35rem;
+  font-family: "Assistant", sans-serif;
+  font-size: 1.85rem;
   font-weight: 900;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  margin-top: 15px;
+  margin-top: 2rem;
   box-shadow: 0 10px 25px rgba(0, 242, 254, 0.35);
 }
 
-button:hover {
+.container button:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 32px rgba(0, 242, 254, 0.55);
   filter: brightness(1.05);
 }
 
-select option {
+.container select option {
   background-color: #0d1322;
   color: #ffffff;
-  padding: 16px;
+  padding: 1.6rem;
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.6rem;
 }
 
 .alert {
   text-align: center;
-  margin-top: 30px;
-  padding: 16px;
+  margin-top: 2.8rem;
+  padding: 1.6rem 2rem;
   background: rgba(244, 168, 54, 0.15);
-  border-radius: 14px;
+  border-radius: 1.4rem;
   color: #f4a836;
   font-weight: 800;
-  font-size: 1.2rem;
-  border: 1px solid rgba(244, 168, 54, 0.3);
+  font-size: 1.6rem;
+  border: 1px solid rgba(244, 168, 54, 0.35);
 }
 
 @media (max-width: 768px) {
   .container {
-    margin: 30px auto;
+    margin: 3rem auto;
     width: 92%;
-    padding: 35px 24px;
-    border-radius: 22px;
+    padding: 3.5rem 2.2rem;
+    border-radius: 2.2rem;
+  }
+
+  .title {
+    font-size: 2.6rem;
+    margin-bottom: 3rem;
+  }
+
+  .container label {
+    font-size: 1.6rem;
+  }
+
+  .container select,
+  .container textarea {
+    font-size: 1.55rem;
+    padding: 1.5rem 1.8rem;
+  }
+
+  .container select {
+    padding-left: 4.5rem;
+  }
+
+  .container button {
+    font-size: 1.7rem;
+    padding: 1.6rem;
   }
 }

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Chat from "../Chat/Chat";
@@ -6,13 +5,15 @@ import classes from "./Inbox.module.css";
 import { useUserContext } from "../../context/UserContext";
 
 /**
- * מודול: תיבת דואר נכנס ושיחות
- * תפקיד: הצגת רשימת כל השיחות הפעילות של המשתמש, סימון הודעות שנקראו ופתיחת חלון צ'אט
+- מודול: תיבת דואר נכנס ושיחות
+- תפקיד: הצגת רשימת כל השיחות הפעילות של המשתמש, סימון הודעות שנקראו ופתיחת חלון צ'אט
  */
 
 // חישוב מזהה איש הקשר בשיחה ביחס למשתמש הנוכחי
 function getContactId(conv, currentUserId) {
-  return Number(conv.senderId) === currentUserId ? Number(conv.receiverId) : Number(conv.senderId);
+  return Number(conv.senderId) === Number(currentUserId)
+    ? Number(conv.receiverId)
+    : Number(conv.senderId);
 }
 
 // משיכת רשימת השיחות של המשתמש מהשרת
@@ -20,12 +21,14 @@ function fetchUserInbox(userId, setConversations, setLoading) {
   fetch(`http://localhost:5000/messages/inbox/${userId}`)
     .then((res) => res.json())
     .then((data) => {
-      setConversations(data);
-      setLoading(false);
+      if (Array.isArray(data)) {
+        setConversations(data);
+      }
+      if (setLoading) setLoading(false);
     })
     .catch((err) => {
       console.error(err);
-      setLoading(false);
+      if (setLoading) setLoading(false);
     });
 }
 
@@ -45,20 +48,34 @@ function Inbox() {
   const navigate = useNavigate();
   const { currentUser } = useUserContext();
 
-  // בדיקת אימות וטעינת נתוני תיבת ההודעות
+  // בדיקת אימות, טעינת נתונים ועדכון בזמן אמת ללא רענון
   useEffect(() => {
     if (!currentUser) return navigate("/login");
+
     fetchUserInbox(currentUser.id, setConversations, setLoading);
+
+    const interval = setInterval(() => {
+      fetchUserInbox(currentUser.id, setConversations, null);
+    }, 4000);
+
+    return () => clearInterval(interval);
   }, [currentUser, navigate]);
 
-  // פתיחת חלון השיחה וסימון ההודעות כנקראו
+  // פתיחת חלון השיחה וסימון ההודעות כנקראו באופן מיידי
   const handleOpenChat = (conv) => {
     const contactId = getContactId(conv, currentUser.id);
 
     setConversations((prev) =>
       prev.map((c) => {
         const cContactId = getContactId(c, currentUser.id);
-        return c.productId === conv.productId && cContactId === contactId ? { ...c, isRead: 1 } : c;
+        const isSameProduct =
+          c.productId != null && conv.productId != null
+            ? c.productId === conv.productId
+            : c.id === conv.id;
+
+        return isSameProduct && cContactId === contactId
+          ? { ...c, isRead: 1 }
+          : c;
       })
     );
 
@@ -69,9 +86,11 @@ function Inbox() {
   // עיצוב תצוגת שעת קבלת ההודעה
   const formatTime = (dateStr) => {
     if (!dateStr) return "";
-    return new Date(dateStr).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+    return new Date(dateStr).toLocaleTimeString("he-IL", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   };
-
 
   return (
     <div className={classes.inboxPage}>
@@ -85,33 +104,63 @@ function Inbox() {
         ) : (
           <div className={classes.conversationList}>
             {conversations.map((conv, index) => {
-              const isUnread = conv.isRead === 0 && Number(conv.receiverId) === Number(currentUser.id);
+              const isUnread =
+                conv.isRead === 0 &&
+                Number(conv.receiverId) === Number(currentUser.id);
               const isAdmin = conv.contactRole === "admin" || conv.isAdminChat;
 
               return (
                 <div
-                  key={index}
-                  className={`${classes.conversationItem} ${isUnread ? classes.unread : ""} ${isAdmin ? classes.adminItem : ""}`}
+                  key={conv.id || index}
+                  className={`${classes.conversationItem} ${
+                    isUnread ? classes.unread : classes.readItem
+                  } ${isAdmin ? classes.adminItem : ""}`}
                   onClick={() => handleOpenChat(conv)}
                 >
-                  <div className={`${classes.avatar} ${isAdmin ? classes.adminAvatar : ""} ${isUnread ? classes.unreadAvatar : ""}`}>
-                    {isAdmin ? "🛡️" : conv.contactName?.charAt(0).toUpperCase() || "?"}
+                  <div
+                    className={`${classes.avatar} ${
+                      isAdmin ? classes.adminAvatar : ""
+                    } ${isUnread ? classes.unreadAvatar : ""}`}
+                  >
+                    {isAdmin
+                      ? "🛡️"
+                      : conv.contactName?.charAt(0).toUpperCase() || "?"}
                   </div>
 
                   <div className={classes.convInfo}>
                     <div className={classes.convTop}>
-                      <span className={classes.contactName}>{isAdmin ? "מנהל מערכת (Admin)" : conv.contactName}</span>
-                      <span className={classes.convTime}>{formatTime(conv.created_at)}</span>
+                      <span className={classes.contactName}>
+                        {isAdmin ? "מנהל מערכת (Admin)" : conv.contactName}
+                      </span>
+                      <span className={classes.convTime}>
+                        {formatTime(conv.created_at)}
+                      </span>
                     </div>
 
                     <div className={classes.convBottom}>
-                      <span className={classes.productName}>🛍 {conv.productName || "מוצר כללי"}</span>
-                      {isAdmin && <span className={classes.reportTag}>שיחה מול הנהלה</span>}
-                      {isUnread && <span className={classes.newBadge}>חדש!</span>}
+                      <span className={classes.productName}>
+                        🛍 {conv.productName || "מוצר כללי"}
+                      </span>
+                      {isAdmin && (
+                        <span className={classes.reportTag}>
+                          שיחה מול הנהלה
+                        </span>
+                      )}
+                      {isUnread && (
+                        <span className={classes.newBadge}>חדש!</span>
+                      )}
                     </div>
 
-                    <p className={`${classes.lastMessage} ${isUnread ? classes.unreadMessageText : ""}`}>{conv.messageText}</p>
+                    <p
+                      className={`${classes.lastMessage} ${
+                        isUnread ? classes.unreadMessageText : ""
+                      }`}
+                    >
+                      {conv.messageText}
+                    </p>
                   </div>
+
+                  {isUnread && <span className={classes.unreadDot}></span>}
                 </div>
               );
             })}
@@ -123,9 +172,18 @@ function Inbox() {
         <Chat
           productId={selectedChat.productId}
           sellerId={getContactId(selectedChat, currentUser.id)}
-          sellerName={selectedChat.contactRole === "admin" || selectedChat.isAdminChat ? "מנהל מערכת (Admin)" : selectedChat.contactName}
-          isAdminChat={selectedChat.contactRole === "admin" || selectedChat.isAdminChat}
-          onClose={() => setSelectedChat(null)}
+          sellerName={
+            selectedChat.contactRole === "admin" || selectedChat.isAdminChat
+              ? "מנהל מערכת (Admin)"
+              : selectedChat.contactName
+          }
+          isAdminChat={
+            selectedChat.contactRole === "admin" || selectedChat.isAdminChat
+          }
+          onClose={() => {
+            setSelectedChat(null);
+            fetchUserInbox(currentUser.id, setConversations, null);
+          }}
         />
       )}
     </div>

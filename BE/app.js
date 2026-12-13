@@ -3,9 +3,10 @@
  * תפקיד: אתחול שרת Express, חיבור למסד נתוני MySQL, ניתוב נתיבים (Routers) ותקשורת בזמן אמת באמצעות Socket.io
  */
 
+//Imports
 const path = require("path");
-const express = require("express");
-const cors = require("cors");
+const express = require("express");//Build the server and handle the requests and responses
+const cors = require("cors");//Allow the FE talk to the BE port 3000 to 5000
 const http = require("http");
 const { Server } = require("socket.io");
 const mysql = require("mysql");
@@ -16,12 +17,13 @@ const favoritesRouter = require("./Routers/favorites.js");
 const reportRouter = require("./Routers/reports.js");
 const session = require("express-session");
 
+
 const app = express();
 const server = http.createServer(app);
 const port = 5000;
 const FRONTEND_URL = "http://localhost:3000";
 
-// הגדרות מדיניות שיתוף משאבים (CORS)
+// הגדרות מדיניות שיתוף משאבים (CORS) 
 app.use(
   cors({
     origin: FRONTEND_URL,
@@ -29,26 +31,27 @@ app.use(
   })
 );
 
-// פענוח בקשות בפורמט JSON
+// take JSON and form data from the request body and convert it to a JS object that we can use in the request handlers like req,body, req.query, req.params
 app.use(express.json());
 
 // הגדרת ניהול הפעלות משתמש (Session Management)
 app.use(
   session({
-    secret: "your-secret-key",
+    secret: "student-market-secret",
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false },
   })
 );
 
-// יצירת חיבור למסד הנתונים MySQL
+//Make the connection to the database use by socket.io
 const db = mysql.createConnection({
   host: "localhost",
   user: "root",
   password: "",
   database: "myproject",
 });
+
 
 // בדיקת תקינות החיבור למסד הנתונים
 db.connect((err) => {
@@ -78,15 +81,19 @@ app.use("/messages", messagesRouter);
 app.use("/favorites", favoritesRouter);
 app.use("/reports", reportRouter);
 
+
+
+
 // ניהול אירועי התחברות ותקשורת בזמן אמת באמצעות Socket.io
 io.on("connection", (socket) => {
   // הצטרפות משתמש לחדר שיחה ייעודי למוצר
   socket.on("join_chat", ({ userId, sellerId, productId }) => {
-    const roomId = `chat_${productId}_${Math.min(userId, sellerId)}_${Math.max(userId, sellerId)}`;
+    const roomId = `chat_${productId}_${Math.min(userId, sellerId)}_${Math.max(userId, sellerId)}`;// Create a unique room ID for the chat like chat_123_456_789 where 123 is the productId, 456 is the userId and 789 is the sellerId
     socket.join(roomId);
     console.log(`User ${userId} joined room: ${roomId}`);
   });
 
+  
   // טיפול בקבלת הודעה, שמירתה במסד הנתונים ושידורה לצד השני
   socket.on("send_message", (data) => {
     const { senderId, receiverId, productId, messageText, messageType } = data;
@@ -128,11 +135,15 @@ io.on("connection", (socket) => {
     );
   });
 
+
   // טיפול בניתוק משתמש מהשרת
   socket.on("disconnect", () => {
     console.log("User disconnected:", socket.id);
   });
 });
+
+
+
 
 // הפעלת והאזנת השרת לפורט המוגדר
 server.listen(port, () => {

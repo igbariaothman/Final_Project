@@ -17,8 +17,8 @@
 }
 
 .spinner {
-  width: 60px;
-  height: 60px;
+  width: 6rem;
+  height: 6rem;
   border: 5px solid rgba(255, 255, 255, 0.1);
   border-top-color: #00f2fe;
   border-radius: 50%;
@@ -33,26 +33,28 @@
 
 .notFound {
   color: #cbd5e1;
-  font-size: 1.7rem;
+  font-size: 2.2rem;
   font-weight: 800;
   text-align: center;
+  margin-top: 8rem;
 }
 
+/* ================= HERO SECTION ================= */
 .heroSection {
   position: relative;
-  padding: 60px 4% 40px;
+  padding: 6rem 4% 4.5rem;
   background: linear-gradient(180deg, rgba(0, 242, 254, 0.08) 0%, transparent 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 3rem;
 }
 
 .heroBg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at top, rgba(0, 242, 254, 0.12) 0%, transparent 60%);
+  background: radial-gradient(ellipse at top, rgba(0, 242, 254, 0.14) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -60,99 +62,110 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 1.8rem;
   z-index: 1;
 }
 
 .avatar {
-  width: 120px;
-  height: 120px;
+  width: 12.5rem;
+  height: 12.5rem;
   border-radius: 50%;
   background: linear-gradient(135deg, #00f2fe 0%, #a855f7 100%);
   color: #060911;
-  font-size: 3.2rem;
+  font-size: 4rem;
   font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: none;
-  border: none;
-  outline: none;
+  overflow: hidden;
+  border: 2px solid rgba(0, 242, 254, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 242, 254, 0.25);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .heroInfo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 1.2rem;
 }
 
 .username {
   color: #ffffff;
-  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-size: clamp(2.6rem, 4.5vw, 3.8rem);
   font-weight: 900;
   margin: 0;
+  letter-spacing: -0.5px;
 }
 
 .roleBadge {
   background: rgba(0, 242, 254, 0.15);
-  border: 1px solid rgba(0, 242, 254, 0.35);
+  border: 1px solid rgba(0, 242, 254, 0.4);
   color: #00f2fe;
-  padding: 6px 20px;
+  padding: 0.6rem 2.2rem;
   border-radius: 99px;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 800;
 }
 
+/* ================= STATS TABS ================= */
 .statsRow {
   display: flex;
-  gap: 22px;
+  gap: 2.2rem;
   z-index: 1;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .statItem {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 18px 32px;
-  background: rgba(20, 29, 47, 0.75);
+  gap: 0.8rem;
+  padding: 2rem 3.6rem;
+  background: rgba(20, 29, 47, 0.8);
   backdrop-filter: blur(20px);
   border: 1.5px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-  min-width: 120px;
+  border-radius: 2.2rem;
+  min-width: 14rem;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .statItem:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: #00f2fe;
   box-shadow: 0 15px 30px rgba(0, 242, 254, 0.25);
 }
 
 .activeStat {
   border-color: #00f2fe;
-  background: rgba(0, 242, 254, 0.15);
-  box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+  background: rgba(0, 242, 254, 0.16);
+  box-shadow: 0 0 22px rgba(0, 242, 254, 0.35);
 }
 
 .statNumber {
   color: #ffffff;
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   font-weight: 900;
   line-height: 1;
 }
 
 .statLabel {
-  color: #cbd5e1;
-  font-size: 1.9rem;
-  font-weight: 700;
+  color: #e2e8f0;
+  font-size: 1.85rem;
+  font-weight: 800;
 }
 
+/* ================= PRODUCTS SECTION ================= */
 .productsSection {
-  padding: 60px 4% 80px;
+  padding: 5.5rem 4% 8rem;
   max-width: 1650px;
   margin: 0 auto;
   box-sizing: border-box;
@@ -160,45 +173,47 @@
 
 .productsTitle {
   color: #ffffff;
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-size: clamp(2.2rem, 3.5vw, 2.8rem);
   font-weight: 900;
-  margin-bottom: 40px;
-  padding-bottom: 16px;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+  margin-top: 0;
+  margin-bottom: 3.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
 }
 
 .emptyState {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 60px 0;
+  gap: 1.6rem;
+  padding: 6rem 0;
 }
 
 .emptyIcon {
-  font-size: 4rem;
+  font-size: 4.5rem;
   margin: 0;
 }
 
 .emptyText {
   color: #cbd5e1;
-  font-size: 1.4rem;
+  font-size: 1.9rem;
   font-weight: 800;
   margin: 0;
 }
 
+/* ================= GRID & CARDS ================= */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  gap: 2.8rem;
   max-width: 1650px;
   margin: 0 auto;
 }
 
 .card {
   position: relative;
-  border-radius: 26px;
-  background: linear-gradient(160deg, rgba(26, 37, 56, 0.85) 0%, rgba(13, 19, 34, 0.95) 100%);
+  border-radius: 2.4rem;
+  background: linear-gradient(160deg, rgba(26, 37, 56, 0.88) 0%, rgba(13, 19, 34, 0.96) 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -213,7 +228,7 @@
 }
 
 .card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-8px);
 }
 
 .saleBg {
@@ -224,7 +239,7 @@
   border-color: #00f2fe;
   box-shadow:
     0 25px 50px -12px rgba(0, 0, 0, 0.9),
-    0 0 35px rgba(0, 242, 254, 0.4);
+    0 0 35px rgba(0, 242, 254, 0.35);
 }
 
 .donationBg {
@@ -235,37 +250,37 @@
   border-color: #c084fc;
   box-shadow:
     0 25px 50px -12px rgba(0, 0, 0, 0.9),
-    0 0 35px rgba(168, 85, 247, 0.4);
+    0 0 35px rgba(168, 85, 247, 0.35);
 }
 
 .imageContainer {
   width: 100%;
-  height: 220px;
+  height: 23rem;
   overflow: hidden;
   position: relative;
-  background: rgba(8, 12, 20, 0.9);
+  background: rgba(8, 12, 20, 0.92);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 1.6rem;
   box-sizing: border-box;
 }
 
 .productImg {
-  max-width: 95%;
-  max-height: 95%;
+  max-width: 92%;
+  max-height: 92%;
   object-fit: contain;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.6));
 }
 
 .card:hover .productImg {
-  transform: scale(1.08);
+  transform: scale(1.07);
 }
 
 .contentWrapper {
-  padding: 24px 22px 20px;
+  padding: 2.2rem 2.2rem 1.8rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -279,20 +294,19 @@
 .statusTag {
   display: inline-block;
   width: fit-content;
-  padding: 6px 14px;
+  padding: 0.5rem 1.4rem;
   background: rgba(0, 242, 254, 0.12);
-  border: 1px solid rgba(0, 242, 254, 0.3);
+  border: 1px solid rgba(0, 242, 254, 0.35);
   color: #00f2fe;
-  font-size: 1.20rem;
-  font-weight: 700;
-  border-radius: 10px;
-  margin-bottom: 12px;
-  margin-top: 12px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  border-radius: 1rem;
+  margin-bottom: 1.2rem;
 }
 
 .productName {
-  margin: 0 0 12px 0;
-  font-size: 1.65rem;
+  margin: 0 0 1rem 0;
+  font-size: 1.85rem;
   color: #ffffff;
   font-weight: 800;
   white-space: nowrap;
@@ -302,34 +316,34 @@
 }
 
 .description {
-  font-size: 1.20rem;
+  font-size: 1.4rem;
   font-weight: 600;
   color: #cbd5e1;
-  line-height: 1.6;
+  line-height: 1.55;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+/* ================= CARD FOOTER & SOLD STATE ================= */
 .priceTag {
   margin-top: auto;
-  padding: 18px 22px;
+  padding: 1.8rem 2.2rem;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 1.2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(8, 12, 20, 0.6);
+  background: rgba(8, 12, 20, 0.65);
 }
 
 .priceContainer {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 0.5rem;
   color: #ffffff;
   font-weight: 900;
-  font-size: 2.2rem;
+  font-size: 2.4rem;
 }
 
 .priceVal {
@@ -337,7 +351,7 @@
 }
 
 .currency {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   color: #00f2fe;
   font-weight: 800;
 }
@@ -347,17 +361,17 @@
   align-items: center;
   color: #00ffaa;
   font-weight: 900;
-  font-size: 2.2rem;
+  font-size: 2.3rem;
   text-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
 }
 
 .badge {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  padding: 6px 16px;
+  top: 1.6rem;
+  right: 1.6rem;
+  padding: 0.6rem 1.6rem;
   border-radius: 99px;
-  font-size: 1.30rem;
+  font-size: 1.35rem;
   font-weight: 800;
   z-index: 10;
   backdrop-filter: blur(14px);
@@ -377,102 +391,129 @@
 }
 
 .soldButton {
-  margin-top: 12px;
   width: 100%;
   background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
   color: #060911;
   border: none;
-  padding: 12px;
-  border-radius: 12px;
+  padding: 1.3rem;
+  border-radius: 1.2rem;
+  font-family: "Assistant", sans-serif;
   cursor: pointer;
   font-weight: 900;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(0, 242, 254, 0.25);
 }
 
 .soldButton:hover {
   filter: brightness(1.1);
   transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 242, 254, 0.45);
 }
 
 .soldCardBg {
-  background: rgba(13, 19, 34, 0.5) !important;
-  border: 1.5px dashed rgba(255, 255, 255, 0.2) !important;
+  background: rgba(13, 19, 34, 0.55) !important;
+  border: 1.5px dashed rgba(255, 255, 255, 0.22) !important;
+  opacity: 0.85;
 }
 
 .soldBadge {
   position: absolute;
-  top: 18px;
-  left: 18px;
-  background: rgba(255, 75, 43, 0.85);
+  top: 1.6rem;
+  left: 1.6rem;
+  background: rgba(255, 75, 43, 0.9);
   color: #ffffff;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 800;
+  padding: 0.6rem 1.4rem;
+  border-radius: 1rem;
+  font-size: 1.35rem;
+  font-weight: 900;
   z-index: 10;
+  box-shadow: 0 4px 12px rgba(255, 75, 43, 0.4);
 }
 
 .divider {
   border: 0;
   height: 1px;
   background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
-  margin: 40px 0;
+  margin: 4rem 0;
 }
 
 .historyPriceLabel {
   color: #cbd5e1;
-  font-size: 1.15rem;
+  font-size: 1.5rem;
+  font-weight: 700;
   font-style: italic;
 }
 
+/* ================= RESPONSIVE ================= */
 @media (max-width: 1400px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 2.4rem;
   }
 }
 
 @media (max-width: 1024px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 2.2rem;
   }
 
-  .profilePage {
-    padding: 40px 4% 60px;
+  .productsSection {
+    padding: 4rem 4% 6rem;
   }
 }
 
 @media (max-width: 768px) {
   .heroSection {
-    padding: 40px 20px;
-    gap: 20px;
+    padding: 4rem 1.6rem 3.5rem;
+    gap: 2.2rem;
   }
 
-@media (max-width: 768px) {
   .avatar {
-    width: 90px;
-    height: 90px;
-    font-size: 2.4rem;
-    box-shadow: none;
-    border: none;
+    width: 9.5rem;
+    height: 9.5rem;
+    font-size: 3rem;
   }
-}
+
+  .username {
+    font-size: 2.6rem;
+  }
 
   .statsRow {
-    gap: 12px;
+    gap: 1.2rem;
+    width: 100%;
   }
 
   .statItem {
-    padding: 12px 18px;
-    min-width: 90px;
+    flex: 1;
+    padding: 1.5rem 1.4rem;
+    min-width: 0;
+  }
+
+  .statNumber {
+    font-size: 2.3rem;
+  }
+
+  .statLabel {
+    font-size: 1.55rem;
+  }
+
+  .productsSection {
+    padding: 3rem 3.5% 5rem;
+  }
+
+  .productsTitle {
+    font-size: 2.2rem;
+    margin-bottom: 2.4rem;
   }
 
   .grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 2rem;
   }
 
   .imageContainer {
-    height: 210px;
+    height: 21rem;
   }
 }

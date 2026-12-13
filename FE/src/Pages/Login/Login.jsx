@@ -1,15 +1,8 @@
-
-
 import { useState, useContext } from "react";
 import classes from "./login.module.css";
 import Home from "../Home/Home";
 import { useUserContext } from "../../context/UserContext";
 import { AlertContext } from "../../context/AlertContext";
-
-/**
- * מודול: מסך התחברות והרשמה
- * תפקיד: אימות פרטי משתמש, יצירת חשבונות חדשים, מעבר בין מצבי אימות ובדיקות תקינות קלט
- */
 
 // אימות תקינות שדות טופס ההרשמה
 function validateRegistrationInput(data, setErrorMsg, showAlert) {
@@ -94,10 +87,15 @@ function LogIn() {
               <input type="email" value={logEmail} onChange={(e) => setLogEmail(e.target.value)} required />
               <label>אימייל</label>
             </div>
-            <div className={classes.inputBox}>
+            <div className={classes.inputBox} style={{ marginBottom: "1.2rem" }}>
               <input type="password" value={logPassword} onChange={(e) => setLogPassword(e.target.value)} required />
               <label>סיסמה</label>
             </div>
+            
+            <div className={classes.forgotPasswordWrapper}>
+              <span className={classes.forgotPasswordLink}>שכחת סיסמה?</span>
+            </div>
+
             {errorMsg && <p className={classes.errorMessage}>{errorMsg}</p>}
             <button type="submit" className={classes.actionBtn}>התחבר</button>
             <p className={classes.switchText}>

@@ -2,30 +2,31 @@
 
 .chatContainer {
   position: fixed;
-  background: rgba(13, 19, 34, 0.95);
+  background: rgba(13, 19, 34, 0.96);
   backdrop-filter: blur(25px) saturate(180%);
   -webkit-backdrop-filter: blur(25px) saturate(180%);
-  border-radius: 24px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+  border-radius: 2.4rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 242, 254, 0.1);
   display: flex;
   flex-direction: column;
-  z-index: 3000;
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  z-index: 9500;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   direction: rtl;
   font-family: 'Assistant', sans-serif;
   box-sizing: border-box;
-  will-change: transform, left, top, width, height;
+  overflow: hidden;
 }
 
 .chatHeader {
-  background: rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  padding: 14px 18px;
+  padding: 1.6rem 2rem;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  gap: 1.2rem;
   flex-shrink: 0;
   cursor: grab;
   user-select: none;
@@ -37,23 +38,27 @@
 
 .chatHeader h4 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.85rem;
   font-weight: 900;
   background: linear-gradient(135deg, #ffffff 30%, #00f2fe 70%, #a855f7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .closeBtn {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
+  font-weight: 800;
   cursor: pointer;
   transition: all 0.25s ease;
-  width: 34px;
-  height: 34px;
+  width: 3.6rem;
+  height: 3.6rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -64,17 +69,18 @@
 .closeBtn:hover {
   background: #ff4b2b;
   border-color: #ff4b2b;
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
+/* ================= MESSAGES AREA ================= */
 .messagesArea {
   flex: 1;
-  padding: 18px;
+  padding: 2rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  background: rgba(8, 12, 20, 0.5);
+  gap: 1.4rem;
+  background: rgba(8, 12, 20, 0.55);
   min-height: 0;
 }
 
@@ -90,8 +96,8 @@
 .ownMessage .messageBubble {
   background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
   color: #060911;
-  border-radius: 18px 18px 4px 18px;
-  box-shadow: 0 6px 16px rgba(0, 242, 254, 0.25);
+  border-radius: 1.8rem 1.8rem 0.4rem 1.8rem;
+  box-shadow: 0 6px 18px rgba(0, 242, 254, 0.25);
 }
 
 .ownMessage .messageTime {
@@ -104,10 +110,10 @@
 }
 
 .otherMessage .messageBubble {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  border-radius: 18px 18px 18px 4px;
+  border-radius: 1.8rem 1.8rem 1.8rem 0.4rem;
 }
 
 .otherMessage .messageTime {
@@ -117,83 +123,88 @@
 
 .messageBubble {
   max-width: 82%;
-  padding: 10px 16px;
+  padding: 1.2rem 1.8rem;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.5rem;
   box-sizing: border-box;
 }
 
 .messageText {
-  font-size: 1.15rem;
+  font-size: 1.55rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.45;
   word-break: break-word;
 }
 
 .messageTime {
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-top: 2px;
-}
-
-.inputArea {
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(8, 12, 20, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom-left-radius: 24px;
-  border-bottom-right-radius: 24px;
-  flex-shrink: 0;
-  box-sizing: border-box;
-  width: 100%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
 }
 
 .systemMessageRow {
   display: flex;
   justify-content: center;
   width: 100%;
-  margin: 10px 0;
+  margin: 1rem 0;
 }
 
 .systemMessageBubble {
-  background: rgba(255, 75, 43, 0.15);
-  border: 1px solid rgba(255, 75, 43, 0.4);
+  background: rgba(255, 75, 43, 0.16);
+  border: 1px solid rgba(255, 75, 43, 0.45);
   color: #ff6b52;
-  padding: 8px 16px;
-  border-radius: 12px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.lockedNotice {
-  padding: 16px;
-  background: rgba(15, 23, 42, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f4a836;
-  font-size: 1.1rem;
+  padding: 1rem 1.8rem;
+  border-radius: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 800;
   text-align: center;
 }
 
+.lockedNotice {
+  padding: 1.8rem;
+  background: rgba(15, 23, 42, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4a836;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ================= INPUT AREA ================= */
+.inputArea {
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: rgba(8, 12, 20, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 100%;
+}
+
 .inputArea input {
   flex: 1;
-  height: 48px;
-  padding: 0 18px;
-  background: rgba(20, 29, 47, 0.7);
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
-  border-radius: 14px;
+  height: 5rem;
+  padding: 0 1.8rem;
+  background: rgba(20, 29, 47, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.4rem;
   color: #ffffff;
   outline: none;
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 700;
   font-family: 'Assistant', sans-serif;
   direction: rtl;
   text-align: right;
   box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.inputArea input::placeholder {
+  color: #94a3b8;
+  font-weight: 600;
 }
 
 .inputArea input:focus {
@@ -201,13 +212,13 @@
 }
 
 .sendButton {
-  width: 85px;
-  height: 48px;
+  width: 9.2rem;
+  height: 5rem;
   border: none;
-  border-radius: 14px;
+  border-radius: 1.4rem;
   background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
   color: #060911;
-  font-size: 1.25rem;
+  font-size: 1.65rem;
   font-weight: 900;
   font-family: 'Assistant', sans-serif;
   cursor: pointer;
@@ -217,27 +228,27 @@
   justify-content: center;
   box-shadow: 0 6px 16px rgba(0, 242, 254, 0.3);
   transition: all 0.25s ease;
-  margin-top: 0px;
+  margin-top: 0;
 }
 
 .sendButton:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
-/* ידית גרירה מותאמת בפינה הימנית התחתונה */
+/* ידית שינוי גודל בפינה הימנית התחתונה */
 .resizeHandle {
   position: absolute;
-  bottom: 2px;
-  right: 4px;
-  width: 16px;
-  height: 16px;
+  bottom: 0.4rem;
+  right: 0.6rem;
+  width: 1.8rem;
+  height: 1.8rem;
   cursor: se-resize;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.3);
-  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 1.3rem;
   user-select: none;
   z-index: 10;
   transition: color 0.2s;

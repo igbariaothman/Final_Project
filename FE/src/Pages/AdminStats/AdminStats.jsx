@@ -57,23 +57,7 @@ const CustomTooltip = ({ active, payload }) => {
   return null;
 };
 
-const CustomXAxisTick = ({ x, y, payload }) => {
-  return (
-    <g transform={`translate(${x},${y})`}>
-      <text
-        x={0}
-        y={0}
-        dy={12}
-        textAnchor="end"
-        fill="#cbd5e1"
-        fontSize={11}
-        transform="rotate(-25)"
-      >
-        {payload.value}
-      </text>
-    </g>
-  );
-};
+
 
 function AdminStats() {
   // All products from database
@@ -147,7 +131,7 @@ function AdminStats() {
 useEffect(() => {
   if (loading) return;
 
-  let filteredProducts = products;
+  let filteredProducts = products.filter((p) => p.status !== "sold");
 
   // =========================================================
   // Filter products by selected time
@@ -422,7 +406,7 @@ useEffect(() => {
       <div className={classes.kpiGrid}>
         <div className={`${classes.kpiCard} ${classes.kpiCyan}`}>
           <div className={classes.kpiHeader}>
-            <span className={classes.kpiLabel}>מוצרים במערכת</span>
+            <span className={classes.kpiLabel}> מוצרים פעילים</span>
 
             <span className={classes.kpiIcon}>📦</span>
           </div>
@@ -468,45 +452,52 @@ useEffect(() => {
       ====================================================== */}
 
       <div className={classes.chartsGrid}>
-        {/* ================= CATEGORY ================= */}
+       {/* ================= CATEGORY ================= */}
+<div className={classes.chartCard}>
+  <h3 className={classes.chartTitle}>📊 התפלגות מוצרים לפי קטגוריה</h3>
 
-        <div className={classes.chartCard}>
-          <h3 className={classes.chartTitle}>📊 התפלגות מוצרים לפי קטגוריה</h3>
-
-          <ResponsiveContainer width="100%" height={340}>
-            <BarChart
-              data={stats.categoryData}
-              margin={{
-                bottom: 65,
-                top: 10,
-              }}
-            >
-              <XAxis dataKey="name" interval={0} tick={<CustomXAxisTick />} />
-
-              <YAxis stroke="#94a3b8" allowDecimals={false} />
-
-              <Tooltip content={<CustomTooltip />} />
-
-              <Bar dataKey="count" radius={[6, 6, 0, 0]}>
-                {stats.categoryData.map((entry, index) => (
-                  <Cell
-                    key={`cell-${index}`}
-                    fill={CATEGORY_COLORS[index % CATEGORY_COLORS.length]}
-                  />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+  <div style={{ direction: "ltr", width: "100%" }}>
+    <ResponsiveContainer width="100%" height={400}>
+      <BarChart
+        layout="vertical"
+        data={stats.categoryData}
+        margin={{
+          top: 10,
+          right: 25,
+          left: 5,
+          bottom: 10,
+        }}
+      >
+        <XAxis type="number" stroke="#94a3b8" allowDecimals={false} />
+        <YAxis
+          type="category"
+          dataKey="name"
+          width={140}
+          stroke="#cbd5e1"
+          tick={{ fill: "#cbd5e1", fontSize: 13, fontWeight: 700 }}
+        />
+        <Tooltip content={<CustomTooltip />} />
+        <Bar dataKey="count" radius={[0, 6, 6, 0]} barSize={22}>
+          {stats.categoryData.map((entry, index) => (
+            <Cell
+              key={`cell-${index}`}
+              fill={CATEGORY_COLORS[index % CATEGORY_COLORS.length]}
+            />
+          ))}
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
+  </div>
+</div>
 
         {/* ================= PIE ================= */}
 
         <div className={classes.chartCard}>
           <h3 className={classes.chartTitle}>
-            🥧 סוגי מודעות (מכירה vs תרומה)
+             סוגי מודעות 🥧(מכירה או תרומה)
           </h3>
 
-          <ResponsiveContainer width="100%" height={340}>
+          <ResponsiveContainer width="100%" height={400}>
             <PieChart>
               <Pie
                 data={stats.typeData}
@@ -537,7 +528,7 @@ useEffect(() => {
         {/* ================= TIMELINE ================= */}
 
         <div className={`${classes.chartCard} ${classes.fullWidthChart}`}>
-          <h3 className={classes.chartTitle}>📈 קצב פרסום מוצרים לפי חודשים</h3>
+          <h3 className={classes.chartTitle}> קצב פרסום מוצרים לפי חודשים📈</h3>
 
           <ResponsiveContainer width="100%" height={280}>
             {stats.timelineData.length > 0 ? (

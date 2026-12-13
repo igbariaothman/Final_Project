@@ -1,31 +1,90 @@
 @import url("https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&display=swap");
 
 .statsContainer {
-  margin-bottom: 3.5rem;
+  margin-top: 0;
+  margin-bottom: 2.4rem;
   display: flex;
   flex-direction: column;
-  gap: 2.2rem;
+  gap: 2.4rem;
   direction: rtl;
   font-family: "Assistant", sans-serif;
 }
 
+.filterContainer {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  background: rgba(13, 19, 34, 0.85);
+  padding: 1.8rem 2.4rem;
+  border-radius: 1.6rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  direction: rtl;
+  flex-wrap: wrap;
+}
+
+.filterContainer label {
+  color: #e2e8f0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.filterContainer select,
+.customDateRange input {
+  width: auto !important;
+  min-width: 20rem;
+  height: 4.8rem;
+  background: #1a233a;
+  color: #f8fafc;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.2rem;
+  padding: 0 1.6rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: "Assistant", sans-serif;
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.filterContainer select:hover,
+.filterContainer select:focus,
+.customDateRange input:focus {
+  border-color: #00f2fe;
+}
+
+.customDateRange {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.customDateRange > div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ================= KPI CARDS ================= */
 .kpiGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  gap: 2rem;
 }
 
 .kpiCard {
-  background: rgba(17, 24, 39, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 1.8rem;
-  padding: 2.2rem 2rem;
+  background: rgba(17, 24, 39, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2rem;
+  padding: 2.6rem 2.4rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.2rem;
-  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(12px);
+  gap: 1.4rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
@@ -34,61 +93,62 @@
 }
 
 .kpiCyan:hover {
-  border-color: rgba(0, 242, 254, 0.5);
-  box-shadow: 0 1rem 3rem rgba(0, 242, 254, 0.15);
+  border-color: rgba(0, 242, 254, 0.55);
+  box-shadow: 0 1rem 3rem rgba(0, 242, 254, 0.18);
 }
 
 .kpiOrange:hover {
-  border-color: rgba(244, 168, 54, 0.5);
-  box-shadow: 0 1rem 3rem rgba(244, 168, 54, 0.15);
+  border-color: rgba(244, 168, 54, 0.55);
+  box-shadow: 0 1rem 3rem rgba(244, 168, 54, 0.18);
 }
 
 .kpiPurple:hover {
-  border-color: rgba(168, 85, 247, 0.5);
-  box-shadow: 0 1rem 3rem rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 1rem 3rem rgba(168, 85, 247, 0.18);
 }
 
 .kpiGreen:hover {
-  border-color: rgba(0, 255, 170, 0.5);
-  box-shadow: 0 1rem 3rem rgba(0, 255, 170, 0.15);
+  border-color: rgba(0, 255, 170, 0.55);
+  box-shadow: 0 1rem 3rem rgba(0, 255, 170, 0.18);
 }
 
 .kpiHeader {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
 .kpiIcon {
-  font-size: 1.6rem;
+  font-size: 2.2rem;
 }
 
 .kpiLabel {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #94a3b8;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #cbd5e1;
 }
 
 .kpiValue {
-  font-size: 2.6rem;
+  font-size: 3.4rem;
   font-weight: 900;
   color: #ffffff;
   line-height: 1;
 }
 
+/* ================= CHARTS ================= */
 .chartsGrid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
-  gap: 2rem;
+  gap: 2.2rem;
 }
 
 .chartCard {
-  background: rgba(17, 24, 39, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 1.8rem;
-  padding: 2.2rem;
-  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(12px);
+  background: rgba(17, 24, 39, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2rem;
+  padding: 2.6rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
 }
 
 .fullWidthChart {
@@ -96,121 +156,53 @@
 }
 
 .chartTitle {
-  font-size: 1.45rem;
-  font-weight: 800;
+  font-size: 1.95rem;
+  font-weight: 900;
   color: #ffffff;
   margin-top: 0;
-  margin-bottom: 2rem;
+  margin-bottom: 2.2rem;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
-.loading {
+.loading,
+.emptyText {
   color: #cbd5e1;
   text-align: center;
-  font-size: 1.4rem;
-  font-weight: 700;
-  padding: 3rem 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  padding: 3.5rem 0;
 }
 
+/* ================= TOOLTIP ================= */
 .customTooltip {
-  background: rgba(13, 19, 34, 0.95);
-  border: 1px solid #00f2fe;
-  border-radius: 12px;
-  padding: 12px 16px;
+  background: rgba(13, 19, 34, 0.96);
+  border: 1.5px solid #00f2fe;
+  border-radius: 1.4rem;
+  padding: 1.4rem 1.8rem;
   direction: rtl;
   text-align: right;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
 }
 
 .tooltipTitle {
-  margin: 0 0 6px 0;
-  font-size: 1.1rem;
+  margin: 0 0 0.6rem 0;
+  font-size: 1.6rem;
   font-weight: 800;
   color: #00f2fe;
 }
 
 .tooltipCount {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 700;
   color: #ffffff;
 }
 
 .tooltipCount strong {
   color: #00ffaa;
-  font-size: 1.1rem;
-}
-
-.filterContainer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  direction: rtl;
-}
-
-.filterContainer label {
-  color: #cbd5e1;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.filterContainer select {
-  background: #1e293b;
-  color: #f8fafc;
-  border: 1px solid #475569;
-  border-radius: 8px;
-  padding: 9px 14px;
-  font-size: 14px;
-  cursor: pointer;
-  outline: none;
-}
-
-.filterContainer select:hover {
-  border-color: #00f2fe;
-}
-
-.filterContainer select:focus {
-  border-color: #00f2fe;
-}
-
-.filterContainer {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-  direction: rtl;
-  flex-wrap: wrap;
-}
-
-.filterContainer label {
-  color: #cbd5e1;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.filterContainer select,
-.customDateRange input {
-  background: #1e293b;
-  color: #f8fafc;
-  border: 1px solid #475569;
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-size: 14px;
-}
-
-.customDateRange {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.customDateRange > div {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  font-size: 1.65rem;
 }
 
 @media (max-width: 1024px) {
@@ -220,5 +212,17 @@
 
   .fullWidthChart {
     grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .filterContainer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filterContainer select,
+  .customDateRange input {
+    width: 100% !important;
   }
 }

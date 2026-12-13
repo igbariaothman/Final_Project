@@ -1,35 +1,31 @@
-/**
- * מודול: חלון שיחה בזמן אמת
- * תפקיד: ניהול חלון צ'אט נגרר עם שינוי גודל, שליחה וקבלה של הודעות באמצעות תקשורת Socket.io
- */
-
 import { useState, useEffect, useRef, useCallback } from "react";
 import io from "socket.io-client";
 import classes from "./Chat.module.css";
 import { useUserContext } from "../../context/UserContext";
 
 function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
-  // ניהול מצבי הודעות, קלט חדש והקשר משתמש
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
-  const scrollRef = useRef();
+  const scrollRef = useRef(null);
   const socketRef = useRef(null);
   const { currentUser } = useUserContext();
 
-  // ניהול גודל ומיקום החלון על גבי המסך
-  const [size, setSize] = useState({ width: 400, height: 580 });
+  // התאמת גודל ומיקום התחלתי גם למסכים קטנים
+  const initialWidth = Math.min(440, window.innerWidth - 30);
+  const initialHeight = Math.min(600, window.innerHeight - 40);
+
+  const [size, setSize] = useState({ width: initialWidth, height: initialHeight });
   const [position, setPosition] = useState({
-    x: Math.max(20, window.innerWidth - 440),
-    y: Math.max(20, window.innerHeight - 620),
+    x: Math.max(15, window.innerWidth - initialWidth - 30),
+    y: Math.max(15, window.innerHeight - initialHeight - 30),
   });
 
-  // ניהול מצבי גרירה ושינוי גודל
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
   const dragStart = useRef({ x: 0, y: 0 });
-  const resizeStart = useRef({ x: 0, y: 0, w: 0, h: 0 });
+  const resizeStart = useRef({ startX: 0, startY: 0, startW: 0, startH: 0 });
 
-  // התחלת גרירה מכותרת החלון (Header)
+  // התחלת גרירה מכותרת החלון
   const handleDragMouseDown = (e) => {
     if (e.target.closest(`.${classes.closeBtn}`)) return;
     e.preventDefault();
@@ -40,7 +36,7 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
     };
   };
 
-  // התחלת שינוי גודל החלון מהפינה התחתונה
+  // התחלת שינוי גודל החלון
   const handleResizeMouseDown = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -59,39 +55,40 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
       if (isDragging) {
         const newX = Math.min(
           Math.max(10, e.clientX - dragStart.current.x),
-          window.innerWidth - size.width - 10
+          Math.max(10, window.innerWidth - size.width - 10)
         );
         const newY = Math.min(
           Math.max(10, e.clientY - dragStart.current.y),
-          window.innerHeight - size.height - 10
+          Math.max(10, window.innerHeight - size.height - 10)
         );
         setPosition({ x: newX, y: newY });
       } else if (isResizing) {
         const deltaX = e.clientX - resizeStart.current.startX;
         const deltaY = e.clientY - resizeStart.current.startY;
 
+        const maxW = Math.min(820, window.innerWidth - position.x - 10);
+        const maxH = window.innerHeight - position.y - 10;
+
         const newWidth = Math.min(
           Math.max(320, resizeStart.current.startW + deltaX),
-          800
+          Math.max(320, maxW)
         );
         const newHeight = Math.min(
-          Math.max(380, resizeStart.current.startH + deltaY),
-          window.innerHeight - 50
+          Math.max(400, resizeStart.current.startH + deltaY),
+          Math.max(400, maxH)
         );
 
         setSize({ width: newWidth, height: newHeight });
       }
     },
-    [isDragging, isResizing, size.width, size.height]
+    [isDragging, isResizing, size.width, size.height, position.x, position.y]
   );
 
-  // סיום פעולת הגרירה או שינוי הגודל
   const handleMouseUp = useCallback(() => {
     setIsDragging(false);
     setIsResizing(false);
   }, []);
 
-  // האזנה לאירועי תנועת עכבר גלובליים
   useEffect(() => {
     if (isDragging || isResizing) {
       window.addEventListener("mousemove", handleMouseMove);
@@ -130,7 +127,17 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
     });
 
     socketRef.current.on("receive_message", (data) => {
-      setMessages((prev) => [...prev, data]);
+      setMessages((prev) => {
+        // מניעת כפילות הודעות מהשרת
+        const isDuplicate = prev.some(
+          (m) =>
+            Number(m.senderId) === Number(data.senderId) &&
+            m.messageText === data.messageText &&
+            Math.abs(new Date(m.created_at) - new Date(data.created_at)) < 2000
+        );
+        if (isDuplicate) return prev;
+        return [...prev, data];
+      });
     });
 
     return () => {
@@ -138,12 +145,10 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
     };
   }, [currentUser?.id, sellerId, productId]);
 
-  // גלילה אוטומטית להודעה האחרונה עם כל עדכון ברשימה
   useEffect(() => {
     scrollRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // בדיקה האם השיחה ננעלה בעקבות סגירת פנייה או הסרת מוצר
   const isChatLocked = messages.some(
     (msg) =>
       msg.messageType === "closed" ||
@@ -152,7 +157,6 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
       (msg.messageText && msg.messageText.includes("הוסר מהמערכת"))
   );
 
-  // שיגור הודעה חדשה לשרת ולעדכון המצב המקומי
   const sendMessage = () => {
     if (newMessage.trim() === "" || !currentUser?.id || isChatLocked) return;
 
@@ -173,7 +177,6 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
     }
   };
 
-  // עיצוב שעת ההודעה לפי אזור זמן מקומי
   const formatTime = (dateStr) => {
     if (!dateStr) return "";
     const date = new Date(dateStr);
@@ -193,9 +196,8 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
         height: `${size.height}px`,
       }}
     >
-      {/* כותרת חלון הצ'אט וכפתור סגירה */}
       <div className={classes.chatHeader} onMouseDown={handleDragMouseDown}>
-        <button className={classes.closeBtn} onClick={onClose}>
+        <button type="button" className={classes.closeBtn} onClick={onClose}>
           ✕
         </button>
         <h4>
@@ -205,7 +207,6 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
         </h4>
       </div>
 
-      {/* אזור תצוגת ההודעות וההיסטוריה */}
       <div className={classes.messagesArea}>
         {messages.map((msg, index) => {
           const isOwnMessage = Number(msg.senderId) === Number(currentUser?.id);
@@ -213,7 +214,7 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
 
           if (isClosedType) {
             return (
-              <div key={index} className={classes.systemMessageRow}>
+              <div key={msg.id || index} className={classes.systemMessageRow}>
                 <div className={classes.systemMessageBubble}>
                   🔒 {msg.messageText}
                 </div>
@@ -223,7 +224,7 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
 
           return (
             <div
-              key={index}
+              key={msg.id || index}
               className={`${classes.messageRow} ${
                 isOwnMessage ? classes.ownMessage : classes.otherMessage
               }`}
@@ -240,7 +241,6 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
         <div ref={scrollRef} />
       </div>
 
-      {/* אזור הזנת הודעה או חיווי על נעילת השיחה */}
       {isChatLocked ? (
         <div className={classes.lockedNotice}>
           פנייה זו נסגרה והמוצר הוסר. לא ניתן להשיב בצ'אט זה 🔒
@@ -256,13 +256,16 @@ function Chat({ productId, sellerId, sellerName, isAdminChat, onClose }) {
             }
             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
           />
-          <button className={classes.sendButton} onClick={sendMessage}>
+          <button
+            type="button"
+            className={classes.sendButton}
+            onClick={sendMessage}
+          >
             שלח
           </button>
         </div>
       )}
 
-      {/* ידית שינוי גודל החלון בפינה */}
       <div
         className={classes.resizeHandle}
         onMouseDown={handleResizeMouseDown}

@@ -2,7 +2,7 @@
 
 .inboxPage {
   width: 100%;
-  padding: 50px 4% 80px;
+  padding: 5rem 4% 8rem;
   direction: rtl;
   min-height: 100vh;
   font-family: "Assistant", sans-serif;
@@ -11,14 +11,15 @@
 }
 
 .inboxContainer {
-  max-width: 900px;
+  max-width: 96rem;
   margin: 0 auto;
 }
 
 .inboxTitle {
-  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-size: clamp(2.8rem, 4.5vw, 4rem);
   font-weight: 900;
-  margin-bottom: 40px;
+  margin-top: 0;
+  margin-bottom: 4rem;
   background: linear-gradient(135deg, #ffffff 30%, #00f2fe 70%, #a855f7 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -28,27 +29,28 @@
 .loading,
 .empty {
   color: #cbd5e1;
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.9rem;
+  font-weight: 800;
   text-align: center;
-  margin-top: 60px;
+  margin-top: 6rem;
 }
 
 .conversationList {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 1.8rem;
 }
 
 .conversationItem {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 22px 28px;
-  background: rgba(20, 29, 47, 0.75);
+  gap: 2.2rem;
+  padding: 2.4rem 2.8rem;
+  background: rgba(20, 29, 47, 0.78);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1.5px solid rgba(255, 255, 255, 0.14);
-  border-radius: 22px;
+  border-radius: 2.2rem;
   cursor: pointer;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7);
@@ -56,21 +58,32 @@
 
 .conversationItem:hover {
   background: rgba(25, 36, 58, 0.95);
-  border-color: rgba(0, 242, 254, 0.4);
+  border-color: rgba(0, 242, 254, 0.45);
   transform: translateY(-3px);
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 242, 254, 0.2);
 }
 
+.readItem {
+  background: rgba(13, 19, 34, 0.58);
+  border-color: rgba(255, 255, 255, 0.08);
+  opacity: 0.78;
+}
+
+.readItem:hover {
+  opacity: 1;
+}
+
 .adminItem {
-  border-color: rgba(168, 85, 247, 0.4);
-  background: rgba(168, 85, 247, 0.06);
+  border-color: rgba(168, 85, 247, 0.42);
+  background: rgba(168, 85, 247, 0.08);
 }
 
 .unread {
   border-color: #00f2fe !important;
-  background: rgba(0, 242, 254, 0.12) !important;
+  background: rgba(0, 242, 254, 0.14) !important;
   box-shadow: 0 10px 30px -5px rgba(0, 242, 254, 0.35) !important;
   position: relative;
+  opacity: 1 !important;
 }
 
 .unreadAvatar {
@@ -81,10 +94,10 @@
 .newBadge {
   background: #00f2fe;
   color: #060911;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 900;
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 0.3rem 1rem;
+  border-radius: 0.8rem;
   box-shadow: 0 0 10px #00f2fe;
 }
 
@@ -92,13 +105,14 @@
   color: #ffffff !important;
   font-weight: 800 !important;
 }
+
 .avatar {
-  width: 60px;
-  height: 60px;
+  width: 6.4rem;
+  height: 6.4rem;
   border-radius: 50%;
   background: linear-gradient(135deg, #00f2fe 0%, #a855f7 100%);
   color: #060911;
-  font-size: 1.6rem;
+  font-size: 2.3rem;
   font-weight: 900;
   display: flex;
   align-items: center;
@@ -121,51 +135,53 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  gap: 1.2rem;
+  margin-bottom: 0.8rem;
 }
 
 .contactName {
-  font-size: 1.45rem;
+  font-size: 1.95rem;
   font-weight: 800;
   color: #ffffff;
 }
 
 .convTime {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.4rem;
+  font-weight: 700;
   color: #94a3b8;
+  flex-shrink: 0;
 }
 
 .convBottom {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  gap: 1rem;
+  margin-bottom: 1rem;
   flex-wrap: wrap;
 }
 
 .productName {
-  font-size: 1.1rem;
+  font-size: 1.45rem;
   color: #00f2fe;
   font-weight: 700;
-  background: rgba(0, 242, 254, 0.12);
-  padding: 4px 12px;
-  border-radius: 10px;
+  background: rgba(0, 242, 254, 0.14);
+  padding: 0.5rem 1.4rem;
+  border-radius: 1rem;
   white-space: nowrap;
 }
 
 .reportTag {
-  font-size: 1rem;
+  font-size: 1.35rem;
   color: #f4a836;
   font-weight: 800;
-  background: rgba(244, 168, 54, 0.15);
-  border: 1px solid rgba(244, 168, 54, 0.3);
-  padding: 4px 10px;
-  border-radius: 8px;
+  background: rgba(244, 168, 54, 0.16);
+  border: 1px solid rgba(244, 168, 54, 0.35);
+  padding: 0.4rem 1.2rem;
+  border-radius: 0.9rem;
 }
 
 .lastMessage {
-  font-size: 1.2rem;
+  font-size: 1.65rem;
   font-weight: 600;
   color: #cbd5e1;
   margin: 0;
@@ -175,31 +191,14 @@
 }
 
 .unreadDot {
-  width: 14px;
-  height: 14px;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
   background: #00f2fe;
   flex-shrink: 0;
   margin-right: auto;
   box-shadow: 0 0 15px #00f2fe, 0 0 5px #ffffff;
   animation: pulseDot 1.5s infinite alternate ease-in-out;
-}
-
-@media (max-width: 768px) {
-  .inboxPage {
-    padding: 30px 16px;
-  }
-
-  .conversationItem {
-    padding: 16px 20px;
-    gap: 14px;
-  }
-
-  .avatar {
-    width: 50px;
-    height: 50px;
-    font-size: 1.35rem;
-  }
 }
 
 @keyframes pulseDot {
@@ -210,5 +209,44 @@
   100% {
     transform: scale(1.2);
     box-shadow: 0 0 18px #00f2fe, 0 0 10px #00ffaa;
+  }
+}
+
+@media (max-width: 768px) {
+  .inboxPage {
+    padding: 3rem 1.4rem 6rem;
+  }
+
+  .inboxTitle {
+    font-size: 2.8rem;
+    margin-bottom: 2.6rem;
+  }
+
+  .conversationItem {
+    padding: 1.8rem 1.8rem;
+    gap: 1.4rem;
+    border-radius: 1.8rem;
+  }
+
+  .avatar {
+    width: 5.2rem;
+    height: 5.2rem;
+    font-size: 1.9rem;
+  }
+
+  .contactName {
+    font-size: 1.7rem;
+  }
+
+  .convTime {
+    font-size: 1.25rem;
+  }
+
+  .productName {
+    font-size: 1.3rem;
+  }
+
+  .lastMessage {
+    font-size: 1.5rem;
   }
 }

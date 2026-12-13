@@ -1,10 +1,10 @@
 /**
- * מודול: דף הבית ותצוגת מוצרים
- * תפקיד: הצגת קטלוג המוצרים, חיפוש מבוסס מילות מפתח, סינון מתקדם, מיון וחלוקה לעמודים
+- מודול: דף הבית ותצוגת מוצרים
+- תפקיד: הצגת קטלוג המוצרים, חיפוש מבוסס מילות מפתח, סינון מתקדם, מיון וחלוקה לעמודים
  */
 
 import { useEffect, useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import classes from "./home.module.css";
 import { useUserContext } from "../../context/UserContext";
 import FilterSlidebar from "../FilterSlidebar/FilterSlidebar";
@@ -17,16 +17,34 @@ function Home() {
   const [currentPage, setCurrentPage] = useState(1);
   const [isSlidebarOpen, setIsSlidebarOpen] = useState(false);
   const [sortType, setSortType] = useState("");
+  const [productToDelete, setProductToDelete] = useState(null);
+  const [adminDeleteReason, setAdminDeleteReason] = useState("");
   const [filters, setFilters] = useState({
     category: "",
     listingType: "",
     productstatus: "",
-    priceRange: { min: 0, max: 500 },
+    priceRange: { min: 0, max: 10000 },
   });
 
   const navigate = useNavigate();
+  const location = useLocation();
   const { currentUser } = useUserContext();
   const { showAlert } = useContext(AlertContext);
+
+  // איפוס לעמוד 1 בעת לחיצה על הלוגו או "דף הבית"
+  useEffect(() => {
+    if (location.state?.resetPage) {
+      setCurrentPage(1);
+      setSearchTerm("");
+      setSortType("");
+      setFilters({
+        category: "",
+        listingType: "",
+        productstatus: "",
+        priceRange: { min: 0, max: 10000 },
+      });
+    }
+  }, [location.state]);
 
   const PRODUCTS_PER_PAGE = 16;
 
@@ -101,17 +119,24 @@ function Home() {
     return text.length > 50 ? text.substring(0, 50) + "..." : text;
   }
 
-  // מחיקת מוצר ישירה על ידי מנהל מערכת
+  // מחיקת מוצר ישירה על ידי מנהל מערכת עם שליחת סיבת מחיקה לבעל המוצר
   async function deleteProduct(productId) {
     try {
       const res = await fetch(`http://localhost:5000/products/${productId}`, {
         method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          adminMessage: adminDeleteReason,
+        }),
       });
 
       if (!res.ok) return;
 
       setProducts((prev) => prev.filter((p) => p.productId !== productId));
-      showAlert("המוצר נמחק בהצלחה", "success");
+      setAdminDeleteReason("");
+      showAlert("המוצר נמחק בהצלחה והודעה נשלחה לבעל המוצר", "success");
     } catch (err) {
       showAlert("שגיאה במחיקת המוצר", "error");
     }
@@ -163,20 +188,6 @@ function Home() {
 
   return (
     <div className={classes.container}>
-      {/* סרגל חיפוש ראשי */}
-      <div className={classes.topBar}>
-        <div className={classes.searchWrapper}>
-          <span className={classes.searchIcon}>🔍︎</span>
-          <input
-            className={classes.searchInput}
-            type="text"
-            placeholder="חיפוש לפי שם מוצר או קטגוריה..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
-      </div>
-
       {/* סרגל צדדי לסינון */}
       <FilterSlidebar
         isOpen={isSlidebarOpen}
@@ -186,13 +197,28 @@ function Home() {
 
       <h1 className={classes.mainTitle}>רשימת מוצרים</h1>
 
-      {/* סרגל פעולות: פתיחת מסננים ובחירת מיון */}
+      {/* סרגל חיפוש ממורכז מתחת לכותרת */}
+      <div className={classes.topBar}>
+        <div className={classes.searchWrapper}>
+          <span className={classes.searchIcon}>🔍︎</span>
+          <input
+            type="text"
+            className={classes.searchInput}
+            placeholder="חיפוש לפי שם מוצר או קטגוריה..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+      </div>
+
+      {/* כפתורי סינון ומיון בצד ימין מעל הכרטיסים */}
       <div className={classes.actionsContainer}>
         <button
+          type="button"
           className={classes.filterBtn}
           onClick={() => setIsSlidebarOpen(true)}
         >
-          ☰ סינון
+          סינון
         </button>
 
         <select
@@ -259,7 +285,8 @@ function Home() {
                     className={classes.deletebutton}
                     onClick={(e) => {
                       e.stopPropagation();
-                      deleteProduct(p.productId);
+                      setAdminDeleteReason("");
+                      setProductToDelete(p.productId);
                     }}
                   >
                     מחיקת מוצר
@@ -305,6 +332,53 @@ function Home() {
           >
             ❯
           </button>
+        </div>
+      )}
+
+      {/* חלון אישור מחיקת מוצר והזנת סיבה */}
+      {productToDelete && (
+        <div
+          className={classes.modalOverlay}
+          onClick={() => {
+            setProductToDelete(null);
+            setAdminDeleteReason("");
+          }}
+        >
+          <div
+            className={classes.modalBox}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className={classes.modalTitle}>מחיקת מוצר</h3>
+            <p className={classes.modalText}>
+              כתוב את סיבת המחיקה (הודעה זו תישלח לבעל המוצר ללא אפשרות מענה):
+            </p>
+            <textarea
+              value={adminDeleteReason}
+              onChange={(e) => setAdminDeleteReason(e.target.value)}
+              placeholder="כתוב הודעה לבעל המוצר (סיבת המחיקה)..."
+              className={classes.modalTextarea}
+            />
+            <div className={classes.modalActions}>
+              <button
+                className={classes.confirmDeleteBtn}
+                onClick={() => {
+                  deleteProduct(productToDelete);
+                  setProductToDelete(null);
+                }}
+              >
+                אישור מחיקה
+              </button>
+              <button
+                className={classes.cancelDeleteBtn}
+                onClick={() => {
+                  setProductToDelete(null);
+                  setAdminDeleteReason("");
+                }}
+              >
+                ביטול
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

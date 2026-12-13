@@ -1,6 +1,6 @@
 /**
- * מודול: לוח בקרה וניהול מנהל מערכת
- * תפקיד: ניהול דיווחי תוכן, מחיקת מודעות פוגעניות, נעילת פניות וצפייה בסטטיסטיקות
+- מודול: לוח בקרה וניהול מנהל מערכת
+- תפקיד: ניהול דיווחי תוכן, מחיקת מודעות פוגעניות, נעילת פניות וצפייה בסטטיסטיקות
  */
 
 import React, { useEffect, useState, useContext } from "react";
@@ -117,7 +117,21 @@ function AdminPage() {
 
   return (
     <div className={classes.adminContainer}>
-      <h1 className={classes.adminTitle}>ניהול דיווחים ומודעות</h1>
+      <h1 className={classes.adminTitle}>דאשבורד מנהל</h1>
+
+      {/* כותרת משנה לאזור הסטטיסטיקות */}
+      <h2 className={classes.sectionSubtitle}> סטטיסטיקות ונתוני מערכת📊</h2>
+
+      {/* אזור הצגת דאשבורד סטטיסטיקות וגרפים */}
+      <div className={classes.state}>
+        <AdminStats />
+      </div>
+
+      {/* קו מפריד זוהר בין הסטטיסטיקות לדיווחים */}
+      <hr className={classes.sectionDivider} />
+
+      {/* כותרת משנה לאזור הדיווחים */}
+      <h2 className={classes.sectionSubtitle}> ניהול דיווחים ותלונות🚩</h2>
 
       {/* סרגל חיפוש לפי מזהה מוצר וסינון לפי סוג דיווח */}
       <div className={classes.filterBar}>
@@ -303,11 +317,6 @@ function AdminPage() {
           onClose={() => setSelectedAdminChat(null)}
         />
       )}
-
-      {/* אזור הצגת דאשבורד סטטיסטיקות וגרפים */}
-      <div className={classes.state}>
-        <AdminStats />
-      </div>
     </div>
   );
 }

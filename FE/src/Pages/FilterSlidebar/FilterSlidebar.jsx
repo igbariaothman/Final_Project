@@ -9,8 +9,8 @@ import { useState } from "react";
 function FilterSlidebar({ isOpen, onClose, setFilters }) {
   // ניהול שדות הסינון הנבחרים
   const [productstatus, setProductStatus] = useState("");
-  const [priceRange, setPriceRange] = useState({ min: 0, max: 500 });
-  const [listingType, setListingType] = useState("sale");
+  const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
+  const [listingType, setListingType] = useState("");
   const [category, setCategory] = useState("");
 
   // החלת הסינונים הנבחרים על רשימת המוצרים וסגירת הסרגל
@@ -25,18 +25,19 @@ function FilterSlidebar({ isOpen, onClose, setFilters }) {
   };
 
   // איפוס כל שדות הסינון לברירת המחדל
-  const handleResetFilters = () => {
+ const handleResetFilters = () => {
     setCategory("");
-    setListingType("sale");
+    setListingType("");
     setProductStatus("");
+    setPriceRange({ min: 0, max: 10000 });
 
     setFilters({
       category: "",
-      listingType: "sale",
+      listingType: "",
       productstatus: "",
       priceRange: {
         min: 0,
-        max: 5000,
+        max: 10000,
       },
     });
     onClose(false);
@@ -105,7 +106,7 @@ function FilterSlidebar({ isOpen, onClose, setFilters }) {
               <input
                 type="range"
                 min="0"
-                max="5000"
+                max="10000"
                 step="10"
                 value={priceRange.min}
                 onChange={(e) =>
@@ -120,7 +121,7 @@ function FilterSlidebar({ isOpen, onClose, setFilters }) {
               <input
                 type="range"
                 min="0"
-                max="5000"
+                max="10000"
                 step="10"
                 value={priceRange.max}
                 onChange={(e) =>

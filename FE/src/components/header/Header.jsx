@@ -43,11 +43,17 @@ export default function Header() {
     logout();
   }
 
+  // חזרה לדף הבית ואיפוס עמוד הפגינציה
+  function handleGoHome() {
+    navigation("/", { state: { resetPage: Date.now() } });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  
   return (
     <header className={classes.header}>
       <div className={classes.container}>
         {/* לוגו האתר וחזרה לדף הבית */}
-        <div className={classes.logoContainer} onClick={() => navigation("/")}>
+        <div className={classes.logoContainer} onClick={handleGoHome}>
           <img src={logo} alt="Logo" className={classes.logoImage} />
           <p className={classes.wepName}>יד שניה לסטודנטים</p>
         </div>
@@ -61,9 +67,9 @@ export default function Header() {
               </li>
             )}
 
-            <li onClick={() => navigation("/")} className={classes.li}>
-              דף הבית
-            </li>
+            <li onClick={handleGoHome} className={classes.li}>
+                דף הבית
+              </li>
 
             {currentUser?.role === "user" && (
               <>

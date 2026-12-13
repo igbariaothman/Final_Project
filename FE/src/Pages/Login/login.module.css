@@ -1,88 +1,95 @@
 @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&display=swap');
 
 .wrapper {
-  min-height: 100vh;
+  min-height: calc(100vh - 10rem);
   display: flex;
   justify-content: center;
   align-items: center;
   direction: rtl;
   font-family: "Assistant", sans-serif;
   background: transparent;
-  padding: 40px 20px;
+  padding: 5rem 2rem;
   box-sizing: border-box;
 }
 
 .authCard {
   width: 100%;
-  max-width: 600px;
-  background: rgba(13, 19, 34, 0.8);
+  max-width: 64rem;
+  background: rgba(13, 19, 34, 0.85);
   backdrop-filter: blur(30px) saturate(180%);
-  border-radius: 28px;
-  padding: 60px 48px;
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-radius: 2.8rem;
+  padding: 5.5rem 4.8rem;
   border: 1.5px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.8);
+  box-shadow:
+    0 30px 60px -10px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(0, 242, 254, 0.08);
   color: #ffffff;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   box-sizing: border-box;
 }
 
 .title {
   text-align: center;
-  margin-bottom: 45px;
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  margin-top: 0;
+  margin-bottom: 4.5rem;
+  font-size: clamp(2.8rem, 4.5vw, 3.8rem);
   font-weight: 900;
   background: linear-gradient(135deg, #ffffff 30%, #00f2fe 70%, #a855f7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
 }
 
 .inputBox {
   position: relative;
-  margin-bottom: 35px;
+  margin-bottom: 3.2rem;
   display: flex;
   align-items: center;
 }
 
 .inputBox input {
   width: 100%;
-  padding: 20px 24px;
-  background: rgba(20, 29, 47, 0.7);
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  padding: 1.9rem 2.4rem;
+  background: rgba(20, 29, 47, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   outline: none;
   color: #ffffff;
-  font-size: 1.3rem;
+  font-family: "Assistant", sans-serif;
+  font-size: 1.7rem;
   font-weight: 700;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  border-radius: 18px;
+  border-radius: 1.8rem;
   box-sizing: border-box;
 }
 
 .inputBox label {
   position: absolute;
-  top: 25%;
-  right: 24px;
+  top: 50%;
+  right: 2.4rem;
   transform: translateY(-50%);
   pointer-events: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   color: #94a3b8;
-  font-size: 1.25rem;
+  font-size: 1.65rem;
   font-weight: 700;
   line-height: 1;
 }
 
-.inputBox input:focus~label,
-.inputBox input:valid~label {
-  top: -12px;
-  right: 14px;
+.inputBox input:focus ~ label,
+.inputBox input:valid ~ label {
+  top: -1.1rem;
+  right: 1.6rem;
   transform: translateY(0);
-  font-size: 1.05rem;
+  font-size: 1.35rem;
   color: #00f2fe;
   font-weight: 800;
   background: #0d1322;
-  padding: 2px 10px;
-  border-radius: 6px;
+  padding: 0.3rem 1.2rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(0, 242, 254, 0.35);
 }
 
 .inputBox input:focus {
@@ -91,31 +98,40 @@
   box-shadow: 0 0 0 4px rgba(0, 242, 254, 0.2);
 }
 
+.inputBox input:-webkit-autofill,
+.inputBox input:-webkit-autofill:hover,
+.inputBox input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px #141d2f inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .actionBtn {
   width: 100%;
-  padding: 20px;
+  padding: 1.9rem;
   background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
   border: none;
-  border-radius: 18px;
+  border-radius: 1.8rem;
   color: #060911;
-  font-size: 1.45rem;
+  font-family: "Assistant", sans-serif;
+  font-size: 1.85rem;
   font-weight: 900;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 10px 25px rgba(0, 242, 254, 0.3);
-  margin-top: 20px;
+  box-shadow: 0 10px 25px rgba(0, 242, 254, 0.35);
+  margin-top: 1.5rem;
 }
 
 .actionBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(0, 242, 254, 0.5);
+  box-shadow: 0 14px 32px rgba(0, 242, 254, 0.55);
   filter: brightness(1.05);
 }
 
 .switchText {
   text-align: center;
-  margin-top: 30px;
-  font-size: 1.25rem;
+  margin-top: 3rem;
+  font-size: 1.65rem;
   color: #cbd5e1;
   font-weight: 700;
 }
@@ -124,40 +140,90 @@
   color: #00f2fe;
   cursor: pointer;
   font-weight: 900;
-  margin-right: 8px;
+  margin-right: 0.8rem;
   transition: all 0.25s ease;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .switchText span:hover {
-  color: #a855f7;
+  color: #c084fc;
 }
+
 .errorMessage {
   background-color: rgba(255, 75, 43, 0.15);
-  border: 1px solid rgba(255, 75, 43, 0.4);
-  color: #ff4b2b;
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 1.5rem;
-  font-weight: 700;
+  border: 1.5px solid rgba(255, 75, 43, 0.45);
+  color: #ff6b52;
+  padding: 1.4rem 1.8rem;
+  border-radius: 1.4rem;
+  font-size: 1.6rem;
+  font-weight: 800;
   text-align: center;
-  margin: 10px 0;
+  margin: 1.4rem 0 2.2rem;
 }
 
 .infoMessage {
   background-color: rgba(0, 255, 170, 0.15);
-  border: 1px solid rgba(0, 255, 170, 0.4);
+  border: 1.5px solid rgba(0, 255, 170, 0.45);
   color: #00ffaa;
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 1.5rem;
-  font-weight: 700;
+  padding: 1.4rem 1.8rem;
+  border-radius: 1.4rem;
+  font-size: 1.6rem;
+  font-weight: 800;
   text-align: center;
-  margin: 10px 0;
+  margin: 1.4rem 0 2.2rem;
+}
+.forgotPasswordWrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 2.2rem;
+  padding-left: 0.6rem;
 }
 
+.forgotPasswordLink {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.forgotPasswordLink:hover {
+  color: #00f2fe;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 @media (max-width: 768px) {
+  .wrapper {
+    padding: 3rem 1.6rem;
+  }
+
   .authCard {
-    padding: 40px 24px;
-    border-radius: 22px;
+    padding: 4rem 2.4rem;
+    border-radius: 2.2rem;
+  }
+
+  .title {
+    font-size: 2.8rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .inputBox input {
+    padding: 1.6rem 2rem;
+    font-size: 1.6rem;
+  }
+
+  .inputBox label {
+    font-size: 1.55rem;
+    right: 2rem;
+  }
+
+  .actionBtn {
+    padding: 1.7rem;
+    font-size: 1.75rem;
+  }
+
+  .switchText {
+    font-size: 1.55rem;
   }
 }

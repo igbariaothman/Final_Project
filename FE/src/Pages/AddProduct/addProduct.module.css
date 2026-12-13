@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&display=swap');
 
 .container {
-  max-width: 900px;
-  margin: 50px auto;
-  padding: 60px 50px;
-  background: rgba(13, 19, 34, 0.75);
+  max-width: 92rem;
+  margin: 5rem auto;
+  padding: 5.5rem 5rem;
+  background: rgba(13, 19, 34, 0.8);
   backdrop-filter: blur(25px) saturate(180%);
   -webkit-backdrop-filter: blur(25px) saturate(180%);
-  border-radius: 28px;
+  border-radius: 2.8rem;
   border: 1.5px solid rgba(255, 255, 255, 0.14);
   direction: rtl;
   font-family: 'Assistant', sans-serif;
@@ -18,8 +18,9 @@
 
 .title {
   text-align: center;
-  font-size: clamp(2.4rem, 5vw, 3.5rem);
-  margin-bottom: 50px;
+  font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+  margin-top: 0;
+  margin-bottom: 4.5rem;
   font-weight: 900;
   background: linear-gradient(135deg, #ffffff 30%, #00f2fe 70%, #a855f7 100%);
   -webkit-background-clip: text;
@@ -29,32 +30,64 @@
 }
 
 .inputGroup {
-  margin-bottom: 35px;
+  margin-bottom: 3.2rem;
   display: flex;
   flex-direction: column;
 }
 
 .inputGroup label {
-  margin-bottom: 14px;
+  margin-bottom: 1.2rem;
   font-weight: 800;
-  font-size: 1.45rem;
-  color: #ffffff;
-  padding-right: 4px;
+  font-size: 1.7rem;
+  color: #f1f5f9;
+  padding-right: 0.4rem;
 }
 
 .inputGroup input,
 .inputGroup textarea,
 .select {
-  padding: 18px 24px;
-  border-radius: 16px;
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
-  background: rgba(20, 29, 47, 0.7);
+  width: 100%;
+  padding: 1.7rem 2.2rem;
+  border-radius: 1.6rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 29, 47, 0.75);
   color: #ffffff;
-  font-size: 1.25rem;
+  font-size: 1.65rem;
   font-weight: 700;
   outline: none;
+  box-sizing: border-box;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: 'Assistant', sans-serif;
+}
+
+.inputGroup textarea {
+  min-height: 13rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.inputGroup input[type="file"] {
+  padding: 1.4rem 1.8rem;
+  cursor: pointer;
+  font-size: 1.55rem;
+}
+
+.inputGroup input[type="file"]::file-selector-button {
+  background: rgba(0, 242, 254, 0.15);
+  color: #00f2fe;
+  border: 1px solid rgba(0, 242, 254, 0.4);
+  padding: 0.8rem 1.6rem;
+  border-radius: 1rem;
+  font-family: 'Assistant', sans-serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+  margin-left: 1.4rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.inputGroup input[type="file"]::file-selector-button:hover {
+  background: rgba(0, 242, 254, 0.28);
 }
 
 .inputGroup input:focus,
@@ -68,36 +101,38 @@
 .inputGroup input::placeholder,
 .inputGroup textarea::placeholder {
   color: #94a3b8;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 1.55rem;
 }
 
 .select {
   cursor: pointer;
   appearance: none;
+  padding-left: 5rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300f2fe' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: left 20px center;
-  background-size: 22px;
+  background-position: left 2rem center;
+  background-size: 2.2rem;
 }
 
 .select option {
   background: #0d1322;
   color: #ffffff;
-  padding: 16px;
+  padding: 1.6rem;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.6rem;
 }
 
 .previewContainer {
   display: flex;
-  gap: 20px;
+  gap: 2rem;
   flex-wrap: wrap;
-  margin: 35px 0;
-  padding: 24px;
-  background: rgba(8, 12, 20, 0.6);
-  border-radius: 20px;
-  min-height: 140px;
-  border: 2px dashed rgba(255, 255, 255, 0.15);
+  margin: 3rem 0;
+  padding: 2.4rem;
+  background: rgba(8, 12, 20, 0.65);
+  border-radius: 2rem;
+  min-height: 15rem;
+  border: 2px dashed rgba(255, 255, 255, 0.16);
   box-sizing: border-box;
 }
 
@@ -112,29 +147,29 @@
 }
 
 .imgPreview {
-  width: 130px;
-  height: 130px;
+  width: 14rem;
+  height: 14rem;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 1.6rem;
   border: 2px solid #00f2fe;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
 
 .removeBtn {
   position: absolute;
-  top: -10px;
-  right: -10px;
+  top: -1rem;
+  right: -1rem;
   background: #ff4b2b;
   color: #ffffff;
   border: none;
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 3.2rem;
+  height: 3.2rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 1.6rem;
   font-weight: 800;
   box-shadow: 0 4px 12px rgba(255, 75, 43, 0.5);
   transition: all 0.2s ease;
@@ -148,16 +183,17 @@
 
 .shareBtn {
   width: 100%;
-  padding: 20px;
+  padding: 2rem;
   background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
   color: #060911;
   border: none;
-  border-radius: 18px;
-  font-size: 1.45rem;
+  border-radius: 1.8rem;
+  font-family: 'Assistant', sans-serif;
+  font-size: 1.85rem;
   font-weight: 900;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  margin-top: 25px;
+  margin-top: 2.5rem;
   box-shadow: 0 10px 25px rgba(0, 242, 254, 0.3);
 }
 
@@ -169,46 +205,54 @@
 
 .message {
   text-align: center;
-  margin-top: 30px;
-  padding: 18px;
+  margin-top: 2.8rem;
+  padding: 1.8rem;
   background: rgba(244, 168, 54, 0.15);
-  border-radius: 14px;
+  border-radius: 1.4rem;
   color: #f4a836;
   font-weight: 800;
-  font-size: 1.25rem;
-  border: 1px solid rgba(244, 168, 54, 0.3);
+  font-size: 1.6rem;
+  border: 1px solid rgba(244, 168, 54, 0.35);
 }
 
 @media (max-width: 768px) {
   .container {
-    margin: 25px 16px;
-    padding: 40px 24px;
-    border-radius: 22px;
+    margin: 2.5rem 1.4rem;
+    padding: 3.5rem 2.2rem;
+    border-radius: 2.2rem;
   }
 
   .title {
-    font-size: 2.2rem;
-    margin-bottom: 35px;
+    font-size: 2.6rem;
+    margin-bottom: 3rem;
+  }
+
+  .inputGroup {
+    margin-bottom: 2.4rem;
   }
 
   .inputGroup label {
-    font-size: 1.25rem;
+    font-size: 1.55rem;
   }
 
   .inputGroup input,
   .inputGroup textarea,
   .select {
-    padding: 15px 18px;
-    font-size: 1.15rem;
+    padding: 1.5rem 1.8rem;
+    font-size: 1.55rem;
+  }
+
+  .select {
+    padding-left: 4.5rem;
   }
 
   .shareBtn {
-    padding: 16px;
-    font-size: 1.3rem;
+    padding: 1.7rem;
+    font-size: 1.7rem;
   }
 
   .imgPreview {
-    width: 100px;
-    height: 100px;
+    width: 11rem;
+    height: 11rem;
   }
 }

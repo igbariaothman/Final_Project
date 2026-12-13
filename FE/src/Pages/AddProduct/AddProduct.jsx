@@ -56,10 +56,10 @@ function Product() {
     }
 
     // בדיקת תקינות המחיר
-    if (listingType === "sale" && priceNumber < 0) {
-      showAlert("המחיר לא יכול להיות שלילי", "error");
-      return;
-    }
+    if (listingType === "sale" && (priceNumber <= 0 || priceNumber > 10000)) {
+    showAlert("המחיר חייב להיות בין 1 ל-₪10,000 ", "error");
+    return;
+  }
 
     // בדיקת אימות משתמש מחובר
     if (!currentUser) {
